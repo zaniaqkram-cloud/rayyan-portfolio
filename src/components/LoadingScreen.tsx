@@ -99,12 +99,12 @@ export function LoadingScreen({ onComplete }: LoadingScreenProps) {
           </span>
         </div>
 
-        <div className="w-full h-[3px] bg-stroke/50 overflow-hidden rounded-full">
+        <div className="w-full h-[3px] bg-[#111111]/10 overflow-hidden rounded-full">
           <div
             className="h-full w-full accent-gradient origin-left transition-transform duration-75 ease-out"
             style={{
               transform: `scaleX(${count / 100})`,
-              boxShadow: '0 0 8px rgba(137, 170, 204, 0.35)',
+              boxShadow: '0 0 8px rgba(0, 34, 255, 0.25)',
             }}
           />
         </div>

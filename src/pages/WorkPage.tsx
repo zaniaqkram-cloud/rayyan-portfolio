@@ -45,7 +45,7 @@ export function WorkPage({ onSelectProject, onOpenContact }: WorkPageProps) {
           <div
             role="tablist"
             aria-label="Filter projects by category"
-            className="flex flex-wrap items-center gap-1 p-1 rounded-full bg-surface border border-stroke"
+            className="flex flex-wrap items-center gap-1 p-1.5 sm:p-1 rounded-2xl sm:rounded-full bg-white/75 backdrop-blur-md border border-[#111111]/10"
           >
             {CATEGORIES.map((category) => {
               const active = activeCategory === category;
@@ -56,10 +56,10 @@ export function WorkPage({ onSelectProject, onOpenContact }: WorkPageProps) {
                   aria-selected={active}
                   type="button"
                   onClick={() => setActiveCategory(category)}
-                  className={`px-4 py-1.5 rounded-full text-xs whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                  className={`px-4 py-1.5 rounded-full text-xs whitespace-nowrap shrink-0 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0022ff] ${
                     active
-                      ? 'bg-text-primary text-bg font-medium'
-                      : 'text-muted hover:text-text-primary'
+                      ? 'bg-[#111111] text-[#f5f5f5] font-medium'
+                      : 'text-muted hover:text-[#111111]'
                   }`}
                 >
                   {category}
@@ -75,9 +75,9 @@ export function WorkPage({ onSelectProject, onOpenContact }: WorkPageProps) {
               key={project.id}
               type="button"
               onClick={() => onSelectProject(project)}
-              className="group bg-surface border border-stroke rounded-3xl overflow-hidden text-left hover:border-[#89AACC]/60 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#89AACC]"
+              className="group bg-white/75 backdrop-blur-md border border-[#111111]/10 rounded-3xl overflow-hidden text-left hover:border-[#0022ff]/50 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0022ff]"
             >
-              <div className="aspect-[16/10] w-full overflow-hidden relative bg-bg">
+              <div className="aspect-[16/10] w-full overflow-hidden relative bg-[#e8e8e8]">
                 <img
                   src={project.image}
                   alt={project.title}
@@ -86,7 +86,7 @@ export function WorkPage({ onSelectProject, onOpenContact }: WorkPageProps) {
                 />
                 <div
                   aria-hidden="true"
-                  className="absolute inset-0 halftone-overlay opacity-20 mix-blend-multiply"
+                  className="absolute inset-0 halftone-overlay opacity-15 mix-blend-multiply"
                 />
               </div>
               <div className="p-6 flex items-start justify-between gap-4">
@@ -99,7 +99,7 @@ export function WorkPage({ onSelectProject, onOpenContact }: WorkPageProps) {
                   </h2>
                   <p className="text-sm text-muted mt-2 line-clamp-2">{project.summary}</p>
                 </div>
-                <span className="w-9 h-9 rounded-full border border-stroke flex items-center justify-center shrink-0 text-muted group-hover:text-text-primary transition-colors">
+                <span className="w-9 h-9 rounded-full border border-[#111111]/12 bg-white/80 flex items-center justify-center shrink-0 text-muted group-hover:text-[#0022ff] group-hover:border-[#0022ff]/40 transition-colors">
                   <ArrowUpRight className="w-4 h-4" />
                 </span>
               </div>

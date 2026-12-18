@@ -82,8 +82,8 @@ export function Navbar({ onOpenContact }: NavbarProps) {
     <header className="fixed top-0 left-0 right-0 z-50 flex justify-center pt-4 md:pt-6 px-4 pointer-events-none">
       <nav
         aria-label="Primary navigation"
-        className={`pointer-events-auto inline-flex items-center rounded-full backdrop-blur-md border border-white/10 bg-surface px-2 py-2 transition-shadow duration-300 ${
-          isScrolled ? 'shadow-md shadow-black/10' : ''
+        className={`pointer-events-auto inline-flex items-center rounded-full backdrop-blur-md border border-[#111111]/12 bg-[#f5f5f5]/80 px-2 py-2 transition-shadow duration-300 ${
+          isScrolled ? 'shadow-md shadow-[#111111]/8' : ''
         }`}
       >
         {/* Logo */}
@@ -91,7 +91,7 @@ export function Navbar({ onOpenContact }: NavbarProps) {
           type="button"
           onClick={handleLogoClick}
           aria-label="Michael Smith Home"
-          className="relative w-9 h-9 rounded-full p-[2px] group transition-transform duration-300 hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#89AACC] shrink-0 cursor-pointer"
+          className="relative w-9 h-9 rounded-full p-[2px] group transition-transform duration-300 hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0022ff] shrink-0 cursor-pointer"
         >
           <span
             aria-hidden="true"
@@ -101,12 +101,12 @@ export function Navbar({ onOpenContact }: NavbarProps) {
             aria-hidden="true"
             className="absolute inset-0 rounded-full accent-gradient-reverse transition-opacity duration-300 opacity-0 group-hover:opacity-100"
           />
-          <span className="relative z-10 w-full h-full rounded-full bg-bg flex items-center justify-center font-display italic text-[13px] text-text-primary leading-none">
+          <span className="relative z-10 w-full h-full rounded-full bg-[#f5f5f5] flex items-center justify-center font-display italic text-[13px] text-[#111111] leading-none">
             JA
           </span>
         </button>
 
-        <span aria-hidden="true" className="hidden sm:block w-px h-5 bg-stroke mx-1" />
+        <span aria-hidden="true" className="hidden sm:block w-px h-5 bg-[#111111]/12 mx-1" />
 
         {/* Nav links */}
         <div className="flex items-center gap-0.5 sm:gap-1">
@@ -117,10 +117,10 @@ export function Navbar({ onOpenContact }: NavbarProps) {
                 key={item}
                 type="button"
                 onClick={() => handleNavClick(item)}
-                className={`text-xs sm:text-sm rounded-full px-3 sm:px-4 py-1.5 sm:py-2 whitespace-nowrap shrink-0 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#89AACC] cursor-pointer ${
+                className={`text-xs sm:text-sm rounded-full px-3 sm:px-4 py-1.5 sm:py-2 whitespace-nowrap shrink-0 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0022ff] cursor-pointer ${
                   active
-                    ? 'text-text-primary bg-stroke/50'
-                    : 'text-muted hover:text-text-primary hover:bg-stroke/50'
+                    ? 'text-[#111111] bg-[#111111]/8 font-medium'
+                    : 'text-muted hover:text-[#111111] hover:bg-[#111111]/6'
                 }`}
               >
                 {item}
@@ -129,19 +129,19 @@ export function Navbar({ onOpenContact }: NavbarProps) {
           })}
         </div>
 
-        <span aria-hidden="true" className="w-px h-5 bg-stroke mx-1" />
+        <span aria-hidden="true" className="w-px h-5 bg-[#111111]/12 mx-1" />
 
         {/* Say hi button */}
         <button
           type="button"
           onClick={onOpenContact}
-          className="relative group rounded-full text-xs sm:text-sm whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#89AACC] cursor-pointer"
+          className="relative group rounded-full text-xs sm:text-sm whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0022ff] cursor-pointer"
         >
           <span
             aria-hidden="true"
             className="absolute -inset-[2px] rounded-full accent-gradient opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
           />
-          <span className="relative z-10 inline-flex items-center gap-1 rounded-full bg-surface backdrop-blur-md px-3 sm:px-4 py-1.5 sm:py-2 text-text-primary transition-colors duration-200">
+          <span className="relative z-10 inline-flex items-center gap-1 rounded-full bg-white/80 backdrop-blur-md border border-[#111111]/10 group-hover:border-transparent px-3 sm:px-4 py-1.5 sm:py-2 text-[#111111] transition-colors duration-200">
             <span>Say hi</span>
             <span aria-hidden="true" className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
               ↗

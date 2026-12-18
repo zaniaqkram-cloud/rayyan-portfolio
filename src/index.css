@@ -2,12 +2,12 @@
 @plugin "tailwindcss-animate";
 
 :root {
-  --bg: 0 0% 4%;
-  --surface: 0 0% 8%;
-  --text: 0 0% 96%;
-  --muted: 0 0% 53%;
-  --stroke: 0 0% 12%;
-  --accent: 0 0% 96%;
+  --bg: 0 0% 96%;
+  --surface: 0 0% 100%;
+  --text: 0 0% 7%;
+  --muted: 0 0% 41%;
+  --stroke: 0 0% 88%;
+  --accent: 232 100% 50%;
   --font-body: "Inter", sans-serif;
   --font-display: "Instrument Serif", serif;
 }
@@ -24,8 +24,8 @@
 }
 
 :root {
-  --color-border: #dce4ef;
-  --color-accent: #315fea;
+  --color-border: rgba(17, 17, 17, 0.11);
+  --color-accent: #0022ff;
 }
 
 .dark {
@@ -36,36 +36,36 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: hsl(var(--bg));
-    color: hsl(var(--text));
+    background-color: #f5f5f5;
+    color: #111111;
     font-family: var(--font-body);
-    color-scheme: dark;
+    color-scheme: light;
   }
 
   body {
-    background-color: hsl(var(--bg));
-    color: hsl(var(--text));
+    background-color: #f5f5f5;
+    color: #111111;
     font-family: var(--font-body);
     overflow-x: clip;
   }
 }
 
 .accent-gradient {
-  background: linear-gradient(90deg, #89AACC 0%, #4E85BF 100%);
+  background: linear-gradient(90deg, #0022ff 0%, #4b6bff 100%);
 }
 
 .accent-gradient-reverse {
-  background: linear-gradient(270deg, #89AACC 0%, #4E85BF 100%);
+  background: linear-gradient(270deg, #0022ff 0%, #4b6bff 100%);
 }
 
 .accent-gradient-animated {
-  background: linear-gradient(90deg, #89AACC, #4E85BF, #89AACC);
+  background: linear-gradient(90deg, #0022ff, #4b6bff, #0022ff);
   background-size: 200% 200%;
   animation: gradient-shift 6s ease infinite;
 }
 
 .halftone-overlay {
-  background-image: radial-gradient(circle, #000 1px, transparent 1px);
+  background-image: radial-gradient(circle, rgba(17, 17, 17, 0.35) 1px, transparent 1px);
   background-size: 4px 4px;
 }
 

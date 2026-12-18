@@ -19,9 +19,9 @@ function joinClasses(...parts: Array<string | false | null | undefined>) {
 
 export function AnimatedGrid({
   size = 36,
-  color = "var(--color-border,#e4e7ec)",
-  accent = "var(--color-accent,#695cff)",
-  opacity = 0.7,
+  color = "var(--color-border, rgba(17, 17, 17, 0.11))",
+  accent = "var(--color-accent, #0022ff)",
+  opacity = 0.65,
   fade = true,
   className,
   style,
@@ -39,22 +39,22 @@ export function AnimatedGrid({
     linear-gradient(to right, ${color} 1px, transparent 1px),
     linear-gradient(to bottom, ${color} 1px, transparent 1px);
   background-size: ${size}px ${size}px;
-  opacity: ${opacity * 0.6};
+  opacity: ${opacity * 0.7};
   animation: ${cls}-drift 26s linear infinite;
   will-change: background-position;
 }
 .${cls}::after {
   background-image:
-    linear-gradient(to right, color-mix(in oklab, ${accent} 55%, ${color}) 1.2px, transparent 1.2px),
-    linear-gradient(to bottom, color-mix(in oklab, ${accent} 55%, ${color}) 1.2px, transparent 1.2px);
+    linear-gradient(to right, color-mix(in oklab, ${accent} 22%, ${color}) 1.2px, transparent 1.2px),
+    linear-gradient(to bottom, color-mix(in oklab, ${accent} 22%, ${color}) 1.2px, transparent 1.2px);
   background-size: ${major}px ${major}px;
-  opacity: ${opacity * 0.5};
+  opacity: ${opacity * 0.6};
   animation: ${cls}-drift 26s linear infinite;
   will-change: background-position;
 }
 .${cls} > .${cls}-glow {
   position: absolute; inset: 0;
-  background: radial-gradient(45% 45% at 50% 42%, color-mix(in oklab, ${accent} 26%, transparent), transparent 70%);
+  background: radial-gradient(48% 48% at 28% 45%, color-mix(in oklab, ${accent} 9%, transparent), transparent 70%);
   animation: ${cls}-pulse 9s ease-in-out infinite;
   will-change: transform, opacity;
 }
@@ -86,6 +86,7 @@ export function AnimatedGrid({
   return (
     <div
       aria-hidden="true"
+      data-surface="dot-grid"
       className={joinClasses(
         "pointer-events-none absolute inset-0 overflow-hidden",
         cls,
@@ -95,9 +96,9 @@ export function AnimatedGrid({
         ...(fade
           ? {
               WebkitMaskImage:
-                "radial-gradient(ellipse at center, #000 38%, transparent 80%)",
+                "radial-gradient(ellipse at 35% 48%, #000 40%, transparent 82%)",
               maskImage:
-                "radial-gradient(ellipse at center, #000 38%, transparent 80%)",
+                "radial-gradient(ellipse at 35% 48%, #000 40%, transparent 82%)",
             }
           : null),
         ...style,

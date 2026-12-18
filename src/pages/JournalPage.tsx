@@ -39,7 +39,7 @@ export function JournalPage({ onSelectEntry, onOpenContact }: JournalPageProps) 
               key={entry.id}
               type="button"
               onClick={() => onSelectEntry(entry)}
-              className="group w-full flex flex-col sm:flex-row sm:items-center justify-between gap-5 p-6 rounded-3xl bg-surface/40 hover:bg-surface border border-stroke transition-colors text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#89AACC]"
+              className="group w-full flex flex-col sm:flex-row sm:items-center justify-between gap-5 p-6 rounded-3xl bg-white/65 hover:bg-white/95 backdrop-blur-md border border-[#111111]/10 transition-colors text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0022ff]"
             >
               <div className="flex items-start sm:items-center gap-5">
                 <JournalThumbnail motif={entry.motif} />
@@ -58,7 +58,7 @@ export function JournalPage({ onSelectEntry, onOpenContact }: JournalPageProps) 
                 </div>
               </div>
 
-              <span className="w-10 h-10 rounded-full border border-stroke flex items-center justify-center shrink-0 text-muted group-hover:text-text-primary self-end sm:self-center">
+              <span className="w-10 h-10 rounded-full border border-[#111111]/12 bg-white/80 flex items-center justify-center shrink-0 text-muted group-hover:text-[#0022ff] group-hover:border-[#0022ff]/40 transition-colors self-end sm:self-center">
                 <ArrowUpRight className="w-4 h-4" />
               </span>
             </button>

@@ -62,7 +62,7 @@ export function ResumePage({ onOpenContact }: ResumePageProps) {
           <span>Back to home</span>
         </Link>
 
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pb-10 border-b border-stroke">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pb-10 border-b border-[#111111]/10">
           <div>
             <p className="text-xs text-muted uppercase tracking-[0.3em] mb-3">Curriculum Vitae</p>
             <h1 className="text-4xl md:text-6xl font-display italic text-text-primary">
@@ -78,13 +78,13 @@ export function ResumePage({ onOpenContact }: ResumePageProps) {
           <button
             type="button"
             onClick={onOpenContact}
-            className="relative group rounded-full text-sm whitespace-nowrap shrink-0 self-start sm:self-end cursor-pointer"
+            className="relative group rounded-full text-sm whitespace-nowrap shrink-0 self-start sm:self-end cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0022ff]"
           >
             <span
               aria-hidden="true"
               className="absolute -inset-[2px] rounded-full accent-gradient opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
             />
-            <span className="relative z-10 inline-flex items-center gap-2 rounded-full bg-surface border border-stroke group-hover:border-transparent px-5 py-2.5 text-text-primary transition-colors">
+            <span className="relative z-10 inline-flex items-center gap-2 rounded-full bg-white/80 backdrop-blur-sm border border-[#111111]/12 group-hover:border-transparent px-5 py-2.5 text-[#111111] transition-colors">
               <span>Request full CV</span>
               <ArrowUpRight className="w-4 h-4" />
             </span>
@@ -92,7 +92,7 @@ export function ResumePage({ onOpenContact }: ResumePageProps) {
         </div>
 
         {/* Experience */}
-        <section className="py-12 border-b border-stroke">
+        <section className="py-12 border-b border-[#111111]/10">
           <h2 className="text-xs text-muted uppercase tracking-[0.3em] mb-8">Experience</h2>
           <div className="space-y-8">
             {EXPERIENCE.map((item) => (
@@ -103,7 +103,7 @@ export function ResumePage({ onOpenContact }: ResumePageProps) {
                 <span className="md:col-span-4 text-xs text-muted tabular-nums">{item.period}</span>
                 <div className="md:col-span-8">
                   <h3 className="text-xl font-display italic text-text-primary">{item.role}</h3>
-                  <p className="text-sm text-[#89AACC] mt-0.5 mb-2">{item.org}</p>
+                  <p className="text-sm text-[#0022ff] font-medium mt-0.5 mb-2">{item.org}</p>
                   <p className="text-sm text-muted leading-relaxed">{item.description}</p>
                 </div>
               </div>
@@ -112,7 +112,7 @@ export function ResumePage({ onOpenContact }: ResumePageProps) {
         </section>
 
         {/* Education */}
-        <section className="py-12 border-b border-stroke">
+        <section className="py-12 border-b border-[#111111]/10">
           <h2 className="text-xs text-muted uppercase tracking-[0.3em] mb-8">
             Education &amp; Scholarship
           </h2>
@@ -136,7 +136,7 @@ export function ResumePage({ onOpenContact }: ResumePageProps) {
         <section className="py-12">
           <h2 className="text-xs text-muted uppercase tracking-[0.3em] mb-8">Capabilities</h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-            <div className="p-6 rounded-2xl bg-surface/40 border border-stroke">
+            <div className="p-6 rounded-2xl bg-white/70 backdrop-blur-md border border-[#111111]/10">
               <h3 className="text-base font-display italic text-text-primary mb-2">
                 Creative Direction
               </h3>
@@ -144,7 +144,7 @@ export function ResumePage({ onOpenContact }: ResumePageProps) {
                 Editorial Systems · Brand Identity · Art Direction · Visual Monographs
               </p>
             </div>
-            <div className="p-6 rounded-2xl bg-surface/40 border border-stroke">
+            <div className="p-6 rounded-2xl bg-white/70 backdrop-blur-md border border-[#111111]/10">
               <h3 className="text-base font-display italic text-text-primary mb-2">
                 Motion &amp; Interaction
               </h3>
@@ -152,7 +152,7 @@ export function ResumePage({ onOpenContact }: ResumePageProps) {
                 GSAP Choreography · Framer Motion · Scroll-Driven Storytelling · HLS Media
               </p>
             </div>
-            <div className="p-6 rounded-2xl bg-surface/40 border border-stroke">
+            <div className="p-6 rounded-2xl bg-white/70 backdrop-blur-md border border-[#111111]/10">
               <h3 className="text-base font-display italic text-text-primary mb-2">
                 Fullstack Engineering
               </h3>

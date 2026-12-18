@@ -37,7 +37,7 @@ export function ProjectModal({
           exit={{ opacity: 0 }}
           transition={{ duration: 0.25 }}
           onClick={onClose}
-          className="fixed inset-0 z-[100] bg-black/80 backdrop-blur-md flex items-center justify-center p-4 sm:p-6 overflow-y-auto"
+          className="fixed inset-0 z-[100] bg-[#111111]/40 backdrop-blur-md flex items-center justify-center p-4 sm:p-6 overflow-y-auto"
         >
           <motion.div
             initial={{ opacity: 0, y: 24, scale: 0.98 }}
@@ -45,19 +45,19 @@ export function ProjectModal({
             exit={{ opacity: 0, y: 16, scale: 0.98 }}
             transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-3xl bg-surface border border-stroke rounded-3xl overflow-hidden shadow-2xl my-auto max-h-[90vh] flex flex-col"
+            className="relative w-full max-w-3xl bg-[#f5f5f5]/95 backdrop-blur-xl border border-[#111111]/12 rounded-3xl overflow-hidden shadow-2xl shadow-[#111111]/15 my-auto max-h-[90vh] flex flex-col"
           >
             <button
               type="button"
               onClick={onClose}
               aria-label="Close project details"
-              className="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-bg/85 border border-white/15 flex items-center justify-center text-text-primary hover:border-[#89AACC] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#89AACC]"
+              className="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-white/85 backdrop-blur-sm border border-[#111111]/15 flex items-center justify-center text-[#111111] hover:border-[#0022ff] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0022ff]"
             >
               <X className="w-4 h-4" />
             </button>
 
             <div className="overflow-y-auto">
-              <div className="relative aspect-[16/9] w-full bg-bg overflow-hidden">
+              <div className="relative aspect-[16/9] w-full bg-[#e8e8e8] overflow-hidden">
                 <img
                   src={project.image}
                   alt={project.title}
@@ -66,7 +66,7 @@ export function ProjectModal({
                 />
                 <div
                   aria-hidden="true"
-                  className="absolute inset-0 bg-gradient-to-t from-surface via-transparent to-transparent"
+                  className="absolute inset-0 bg-gradient-to-t from-[#f5f5f5] via-transparent to-transparent"
                 />
               </div>
 
@@ -92,7 +92,7 @@ export function ProjectModal({
                   {project.summary}
                 </p>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-4 border-t border-stroke">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-4 border-t border-[#111111]/10">
                   <div>
                     <h3 className="text-xs text-muted uppercase tracking-[0.2em] mb-2">Challenge</h3>
                     <p className="text-sm text-muted leading-relaxed">{project.challenge}</p>
@@ -103,12 +103,12 @@ export function ProjectModal({
                   </div>
                 </div>
 
-                <div className="pt-4 border-t border-stroke flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-muted">
+                <div className="pt-4 border-t border-[#111111]/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-muted">
                   <div>
                     <span className="text-text-primary font-medium">Deliverables: </span>
                     {project.deliverables.join(' · ')}
                   </div>
-                  <div className="tabular-nums text-[#89AACC] font-medium">{project.metrics}</div>
+                  <div className="tabular-nums text-[#0022ff] font-medium">{project.metrics}</div>
                 </div>
               </div>
             </div>
@@ -139,7 +139,7 @@ export function JournalModal({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={onClose}
-          className="fixed inset-0 z-[100] bg-black/80 backdrop-blur-md flex items-center justify-center p-4 sm:p-6"
+          className="fixed inset-0 z-[100] bg-[#111111]/40 backdrop-blur-md flex items-center justify-center p-4 sm:p-6"
         >
           <motion.div
             initial={{ opacity: 0, y: 24 }}
@@ -147,13 +147,13 @@ export function JournalModal({
             exit={{ opacity: 0, y: 16 }}
             transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-2xl bg-surface border border-stroke rounded-3xl p-6 sm:p-10 shadow-2xl max-h-[88vh] overflow-y-auto"
+            className="relative w-full max-w-2xl bg-[#f5f5f5]/95 backdrop-blur-xl border border-[#111111]/12 rounded-3xl p-6 sm:p-10 shadow-2xl shadow-[#111111]/15 max-h-[88vh] overflow-y-auto"
           >
             <button
               type="button"
               onClick={onClose}
               aria-label="Close journal entry"
-              className="absolute top-5 right-5 w-10 h-10 rounded-full bg-bg border border-stroke flex items-center justify-center text-text-primary hover:border-[#89AACC] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#89AACC]"
+              className="absolute top-5 right-5 w-10 h-10 rounded-full bg-white/85 border border-[#111111]/15 flex items-center justify-center text-[#111111] hover:border-[#0022ff] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0022ff]"
             >
               <X className="w-4 h-4" />
             </button>
@@ -176,7 +176,7 @@ export function JournalModal({
               {entry.title}
             </h2>
 
-            <p className="text-base text-text-primary/85 leading-relaxed mb-6 pb-6 border-b border-stroke">
+            <p className="text-base text-text-primary/85 leading-relaxed mb-6 pb-6 border-b border-[#111111]/10">
               {entry.excerpt}
             </p>
 
@@ -226,7 +226,7 @@ export function LightboxModal({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={onClose}
-          className="fixed inset-0 z-[100] bg-black/90 backdrop-blur-lg flex items-center justify-center p-4 sm:p-8"
+          className="fixed inset-0 z-[100] bg-[#111111]/45 backdrop-blur-lg flex items-center justify-center p-4 sm:p-8"
         >
           <motion.div
             initial={{ opacity: 0, scale: 0.96 }}
@@ -234,18 +234,18 @@ export function LightboxModal({
             exit={{ opacity: 0, scale: 0.96 }}
             transition={{ duration: 0.25 }}
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-2xl bg-surface border border-stroke rounded-3xl overflow-hidden shadow-2xl"
+            className="relative w-full max-w-2xl bg-[#f5f5f5]/95 backdrop-blur-xl border border-[#111111]/12 rounded-3xl overflow-hidden shadow-2xl shadow-[#111111]/20"
           >
             <button
               type="button"
               onClick={onClose}
               aria-label="Close lightbox"
-              className="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-bg/85 border border-white/15 flex items-center justify-center text-text-primary hover:border-[#89AACC] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#89AACC]"
+              className="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-white/85 backdrop-blur-sm border border-[#111111]/15 flex items-center justify-center text-[#111111] hover:border-[#0022ff] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0022ff]"
             >
               <X className="w-4 h-4" />
             </button>
 
-            <div className="aspect-square w-full max-h-[65vh] bg-bg relative overflow-hidden">
+            <div className="aspect-square w-full max-h-[65vh] bg-[#efefef] relative overflow-hidden">
               {item.image ? (
                 <img
                   src={item.image}
@@ -258,7 +258,7 @@ export function LightboxModal({
               ) : null}
             </div>
 
-            <div className="p-6 flex items-center justify-between gap-4 border-t border-stroke">
+            <div className="p-6 flex items-center justify-between gap-4 border-t border-[#111111]/10">
               <div>
                 <h2 id="lightbox-title" className="text-2xl font-display italic text-text-primary">
                   {item.title}
@@ -274,7 +274,7 @@ export function LightboxModal({
                   type="button"
                   onClick={goPrev}
                   aria-label="Previous exploration"
-                  className="w-10 h-10 rounded-full border border-stroke bg-bg flex items-center justify-center text-text-primary hover:border-[#89AACC] transition-colors cursor-pointer"
+                  className="w-10 h-10 rounded-full border border-[#111111]/12 bg-white/80 flex items-center justify-center text-[#111111] hover:border-[#0022ff] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0022ff]"
                 >
                   <ChevronLeft className="w-4 h-4" />
                 </button>
@@ -282,7 +282,7 @@ export function LightboxModal({
                   type="button"
                   onClick={goNext}
                   aria-label="Next exploration"
-                  className="w-10 h-10 rounded-full border border-stroke bg-bg flex items-center justify-center text-text-primary hover:border-[#89AACC] transition-colors cursor-pointer"
+                  className="w-10 h-10 rounded-full border border-[#111111]/12 bg-white/80 flex items-center justify-center text-[#111111] hover:border-[#0022ff] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0022ff]"
                 >
                   <ChevronRight className="w-4 h-4" />
                 </button>
@@ -335,7 +335,7 @@ export function ContactModal({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={handleClose}
-          className="fixed inset-0 z-[100] bg-black/80 backdrop-blur-md flex items-center justify-center p-4 sm:p-6"
+          className="fixed inset-0 z-[100] bg-[#111111]/40 backdrop-blur-md flex items-center justify-center p-4 sm:p-6"
         >
           <motion.div
             initial={{ opacity: 0, y: 20, scale: 0.98 }}
@@ -343,13 +343,13 @@ export function ContactModal({
             exit={{ opacity: 0, y: 12, scale: 0.98 }}
             transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-lg bg-surface border border-stroke rounded-3xl p-6 sm:p-8 shadow-2xl"
+            className="relative w-full max-w-lg bg-[#f5f5f5]/95 backdrop-blur-xl border border-[#111111]/12 rounded-3xl p-6 sm:p-8 shadow-2xl shadow-[#111111]/15"
           >
             <button
               type="button"
               onClick={handleClose}
               aria-label="Close contact dialog"
-              className="absolute top-5 right-5 w-10 h-10 rounded-full bg-bg border border-stroke flex items-center justify-center text-text-primary hover:border-[#89AACC] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#89AACC]"
+              className="absolute top-5 right-5 w-10 h-10 rounded-full bg-white/85 border border-[#111111]/15 flex items-center justify-center text-[#111111] hover:border-[#0022ff] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0022ff]"
             >
               <X className="w-4 h-4" />
             </button>
@@ -378,10 +378,10 @@ export function ContactModal({
                       value={form.name}
                       onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
                       placeholder="Your name"
-                      className="w-full rounded-xl bg-bg border border-stroke px-4 py-3 text-sm text-text-primary placeholder:text-muted/60 focus:outline-none focus:border-[#89AACC]"
+                      className="w-full rounded-xl bg-white/85 border border-[#111111]/12 px-4 py-3 text-sm text-[#111111] placeholder:text-muted/70 focus:outline-none focus:border-[#0022ff]"
                     />
                     {errors.name && (
-                      <p role="alert" className="text-xs text-rose-400 mt-1">
+                      <p role="alert" className="text-xs text-rose-600 mt-1">
                         {errors.name}
                       </p>
                     )}
@@ -397,10 +397,10 @@ export function ContactModal({
                       value={form.email}
                       onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))}
                       placeholder="you@studio.com"
-                      className="w-full rounded-xl bg-bg border border-stroke px-4 py-3 text-sm text-text-primary placeholder:text-muted/60 focus:outline-none focus:border-[#89AACC]"
+                      className="w-full rounded-xl bg-white/85 border border-[#111111]/12 px-4 py-3 text-sm text-[#111111] placeholder:text-muted/70 focus:outline-none focus:border-[#0022ff]"
                     />
                     {errors.email && (
-                      <p role="alert" className="text-xs text-rose-400 mt-1">
+                      <p role="alert" className="text-xs text-rose-600 mt-1">
                         {errors.email}
                       </p>
                     )}
@@ -416,10 +416,10 @@ export function ContactModal({
                       value={form.message}
                       onChange={(e) => setForm((f) => ({ ...f, message: e.target.value }))}
                       placeholder="Tell me about what you are building..."
-                      className="w-full rounded-xl bg-bg border border-stroke px-4 py-3 text-sm text-text-primary placeholder:text-muted/60 focus:outline-none focus:border-[#89AACC] resize-none"
+                      className="w-full rounded-xl bg-white/85 border border-[#111111]/12 px-4 py-3 text-sm text-[#111111] placeholder:text-muted/70 focus:outline-none focus:border-[#0022ff] resize-none"
                     />
                     {errors.message && (
-                      <p role="alert" className="text-xs text-rose-400 mt-1">
+                      <p role="alert" className="text-xs text-rose-600 mt-1">
                         {errors.message}
                       </p>
                     )}
@@ -428,7 +428,7 @@ export function ContactModal({
                   <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
                     <a
                       href="mailto:hello@michaelsmith.com"
-                      className="inline-flex items-center gap-2 text-xs text-muted hover:text-text-primary transition-colors"
+                      className="inline-flex items-center gap-2 text-xs text-muted hover:text-[#111111] transition-colors"
                     >
                       <Mail className="w-3.5 h-3.5" />
                       <span>hello@michaelsmith.com</span>
@@ -436,13 +436,13 @@ export function ContactModal({
 
                     <button
                       type="submit"
-                      className="relative group rounded-full text-sm cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#89AACC]"
+                      className="relative group rounded-full text-sm cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0022ff]"
                     >
                       <span
                         aria-hidden="true"
                         className="absolute -inset-[2px] rounded-full accent-gradient opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
                       />
-                      <span className="relative z-10 block rounded-full bg-text-primary text-bg group-hover:bg-bg group-hover:text-text-primary px-6 py-2.5 font-medium transition-colors">
+                      <span className="relative z-10 block rounded-full bg-[#111111] text-[#f5f5f5] group-hover:bg-white group-hover:text-[#111111] px-6 py-2.5 font-medium transition-colors">
                         Send message
                       </span>
                     </button>
@@ -451,7 +451,7 @@ export function ContactModal({
               </>
             ) : (
               <div className="py-8 text-center space-y-4">
-                <div className="w-12 h-12 rounded-full bg-bg border border-[#89AACC]/40 mx-auto flex items-center justify-center text-[#89AACC]">
+                <div className="w-12 h-12 rounded-full bg-white border border-[#0022ff]/30 mx-auto flex items-center justify-center text-[#0022ff]">
                   <CheckCircle2 className="w-6 h-6" />
                 </div>
                 <h2 className="text-2xl font-display italic text-text-primary">
@@ -466,7 +466,7 @@ export function ContactModal({
                     setForm({ name: '', email: '', message: '' });
                     handleClose();
                   }}
-                  className="mt-2 rounded-full border border-stroke bg-bg px-6 py-2.5 text-sm text-text-primary hover:border-[#89AACC] transition-colors cursor-pointer"
+                  className="mt-2 rounded-full border border-[#111111]/12 bg-white px-6 py-2.5 text-sm text-[#111111] hover:border-[#0022ff] transition-colors cursor-pointer"
                 >
                   Done
                 </button>

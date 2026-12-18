@@ -60,7 +60,7 @@ export function HlsVideo({ src, className = '', flipped = false }: HlsVideoProps
         }`}
         style={{
           background:
-            'radial-gradient(ellipse 75% 55% at 50% 45%, rgba(78, 133, 191, 0.16), rgba(10, 10, 10, 0.96) 72%)',
+            'radial-gradient(ellipse 75% 55% at 32% 45%, rgba(17, 17, 17, 0.045), rgba(245, 245, 245, 0.96) 72%)',
         }}
       />
       {!hasVideoError && (
@@ -72,7 +72,7 @@ export function HlsVideo({ src, className = '', flipped = false }: HlsVideoProps
           playsInline
           aria-hidden="true"
           onError={() => setHasVideoError(true)}
-          className={`absolute top-1/2 left-1/2 min-w-full min-h-full w-auto h-auto object-cover -translate-x-1/2 -translate-y-1/2 ${
+          className={`absolute top-1/2 left-1/2 min-w-full min-h-full w-auto h-auto object-cover -translate-x-1/2 -translate-y-1/2 opacity-20 ${
             flipped ? 'scale-y-[-1]' : ''
           } ${className}`}
         />

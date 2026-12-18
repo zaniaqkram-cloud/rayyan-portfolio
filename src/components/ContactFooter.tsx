@@ -35,29 +35,29 @@ export function ContactFooter({ onOpenContact }: ContactFooterProps) {
   return (
     <footer
       id="contact"
-      className="relative bg-bg pt-16 md:pt-20 pb-8 md:pb-12 overflow-hidden border-t border-stroke/50"
+      className="relative bg-bg pt-16 md:pt-20 pb-8 md:pb-12 overflow-hidden border-t border-[#111111]/10"
     >
       {/* Flipped Background HLS Video */}
       <HlsVideo src={HERO_HLS_URL} flipped />
 
-      {/* Heavier Dark Overlay */}
-      <div aria-hidden="true" className="absolute inset-0 bg-black/60 pointer-events-none" />
+      {/* Light Editorial Wash */}
+      <div aria-hidden="true" className="absolute inset-0 bg-[#f5f5f5]/75 pointer-events-none" />
 
       {/* Top Fade into Contact */}
       <div
         aria-hidden="true"
-        className="absolute top-0 left-0 right-0 h-32 bg-gradient-to-b from-bg to-transparent pointer-events-none"
+        className="absolute top-0 left-0 right-0 h-32 bg-gradient-to-b from-[#f5f5f5] to-transparent pointer-events-none"
       />
 
       {/* GSAP Infinite Marquee */}
-      <div className="relative z-10 overflow-hidden py-8 md:py-12 border-y border-white/10 mb-14 md:mb-20 select-none">
+      <div className="relative z-10 overflow-hidden py-8 md:py-12 border-y border-[#111111]/10 mb-14 md:mb-20 select-none">
         <div ref={marqueeRef} className="flex w-max whitespace-nowrap will-change-transform">
           {[0, 1].map((dup) => (
             <div key={dup} className="flex items-center">
               {MARQUEE_PHRASES.map((phrase, idx) => (
                 <span
                   key={`${dup}-${idx}`}
-                  className="text-4xl sm:text-6xl md:text-7xl font-display italic text-text-primary/85 tracking-tight mr-4"
+                  className="text-4xl sm:text-6xl md:text-7xl font-display italic text-[#111111]/85 tracking-tight mr-4"
                 >
                   {phrase}
                 </span>
@@ -77,14 +77,14 @@ export function ContactFooter({ onOpenContact }: ContactFooterProps) {
         <div className="inline-flex flex-wrap items-center justify-center gap-4">
           <a
             href="mailto:hello@michaelsmith.com"
-            className="relative group rounded-full text-sm whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#89AACC]"
+            className="relative group rounded-full text-sm whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0022ff]"
           >
             <span
               aria-hidden="true"
               className="absolute -inset-[2px] rounded-full accent-gradient opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
             />
-            <span className="relative z-10 inline-flex items-center gap-2.5 rounded-full bg-surface border border-stroke group-hover:border-transparent px-7 py-3.5 text-text-primary transition-colors duration-200 font-medium">
-              <Mail className="w-4 h-4 text-[#89AACC]" />
+            <span className="relative z-10 inline-flex items-center gap-2.5 rounded-full bg-white/80 backdrop-blur-md border border-[#111111]/12 group-hover:border-transparent px-7 py-3.5 text-[#111111] transition-colors duration-200 font-medium">
+              <Mail className="w-4 h-4 text-[#0022ff]" />
               <span>hello@michaelsmith.com</span>
             </span>
           </a>
@@ -92,7 +92,7 @@ export function ContactFooter({ onOpenContact }: ContactFooterProps) {
           <button
             type="button"
             onClick={onOpenContact}
-            className="rounded-full border border-stroke bg-bg/70 hover:bg-surface px-6 py-3.5 text-sm text-muted hover:text-text-primary transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#89AACC] cursor-pointer"
+            className="rounded-full border border-[#111111]/12 bg-white/60 hover:bg-white backdrop-blur-md px-6 py-3.5 text-sm text-muted hover:text-[#111111] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0022ff] cursor-pointer"
           >
             Send a note ↗
           </button>
@@ -100,7 +100,7 @@ export function ContactFooter({ onOpenContact }: ContactFooterProps) {
       </div>
 
       {/* Footer Bar */}
-      <div className="relative z-10 max-w-[1200px] mx-auto px-6 md:px-10 lg:px-16 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted">
+      <div className="relative z-10 max-w-[1200px] mx-auto px-6 md:px-10 lg:px-16 pt-8 border-t border-[#111111]/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted">
         <div className="flex flex-wrap items-center justify-center gap-5 sm:gap-6">
           {SOCIAL_LINKS.map((link) => (
             <a
@@ -108,7 +108,7 @@ export function ContactFooter({ onOpenContact }: ContactFooterProps) {
               href={link.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-text-primary transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#89AACC] rounded"
+              className="hover:text-[#111111] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0022ff] rounded"
             >
               {link.label}
             </a>
@@ -116,8 +116,8 @@ export function ContactFooter({ onOpenContact }: ContactFooterProps) {
         </div>
 
         <div className="flex items-center gap-2.5 whitespace-nowrap shrink-0">
-          <span aria-hidden="true" className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-          <span className="text-text-primary/80">Available for projects</span>
+          <span aria-hidden="true" className="w-2 h-2 rounded-full bg-[#4ade80] animate-pulse" />
+          <span className="text-[#111111]/85">Available for projects</span>
         </div>
       </div>
     </footer>

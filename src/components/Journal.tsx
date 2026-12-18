@@ -22,7 +22,7 @@ export function Journal({ onSelectEntry }: JournalProps) {
         >
           <div>
             <div className="flex items-center gap-3 mb-4">
-              <span aria-hidden="true" className="w-8 h-px bg-stroke" />
+              <span aria-hidden="true" className="w-8 h-px bg-[#111111]/15" />
               <span className="text-xs text-muted uppercase tracking-[0.3em]">Journal</span>
             </div>
             <h2 className="text-3xl md:text-5xl font-normal tracking-tight text-text-primary mb-3">
@@ -35,13 +35,13 @@ export function Journal({ onSelectEntry }: JournalProps) {
 
           <Link
             to="/journal"
-            className="hidden md:inline-flex relative group rounded-full text-sm whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#89AACC]"
+            className="hidden md:inline-flex relative group rounded-full text-sm whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0022ff]"
           >
             <span
               aria-hidden="true"
               className="absolute -inset-[2px] rounded-full accent-gradient opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
             />
-            <span className="relative z-10 inline-flex items-center gap-2 rounded-full border border-stroke group-hover:border-transparent bg-surface px-5 py-2.5 text-text-primary transition-colors duration-200">
+            <span className="relative z-10 inline-flex items-center gap-2 rounded-full border border-[#111111]/12 group-hover:border-transparent bg-white/75 backdrop-blur-md px-5 py-2.5 text-[#111111] transition-colors duration-200">
               <span>View all</span>
               <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
             </span>
@@ -59,12 +59,12 @@ export function Journal({ onSelectEntry }: JournalProps) {
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: idx * 0.06, ease: [0.25, 0.1, 0.25, 1] }}
               viewport={{ once: true, margin: '-60px' }}
-              className="group w-full flex items-center justify-between gap-4 sm:gap-6 p-4 pr-6 rounded-[40px] sm:rounded-full bg-surface/30 hover:bg-surface border border-stroke transition-colors duration-300 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#89AACC] cursor-pointer"
+              className="group w-full flex items-center justify-between gap-4 sm:gap-6 p-4 pr-6 rounded-[40px] sm:rounded-full bg-white/65 hover:bg-white/95 backdrop-blur-md border border-[#111111]/10 transition-colors duration-300 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0022ff] cursor-pointer"
             >
               <div className="flex items-center gap-4 sm:gap-6 min-w-0">
                 <JournalThumbnail motif={entry.motif} />
                 <div className="min-w-0">
-                  <h3 className="text-base sm:text-xl font-normal text-text-primary group-hover:text-white transition-colors truncate">
+                  <h3 className="text-base sm:text-xl font-normal text-[#111111] group-hover:text-[#0022ff] transition-colors truncate">
                     {entry.title}
                   </h3>
                   <div className="flex flex-wrap items-center gap-2 text-xs text-muted mt-1">
@@ -79,7 +79,7 @@ export function Journal({ onSelectEntry }: JournalProps) {
 
               <span
                 aria-hidden="true"
-                className="w-10 h-10 rounded-full border border-stroke group-hover:border-[#89AACC]/60 flex items-center justify-center shrink-0 text-muted group-hover:text-text-primary transition-all duration-300 group-hover:scale-105"
+                className="w-10 h-10 rounded-full border border-[#111111]/12 group-hover:border-[#0022ff]/50 flex items-center justify-center shrink-0 text-muted group-hover:text-[#111111] transition-all duration-300 group-hover:scale-105"
               >
                 <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </span>
@@ -90,7 +90,7 @@ export function Journal({ onSelectEntry }: JournalProps) {
         <div className="mt-8 flex md:hidden justify-center">
           <Link
             to="/journal"
-            className="inline-flex items-center gap-2 rounded-full border border-stroke bg-surface px-6 py-3 text-sm text-text-primary hover:border-[#89AACC] transition-colors"
+            className="inline-flex items-center gap-2 rounded-full border border-[#111111]/12 bg-white/80 backdrop-blur-md px-6 py-3 text-sm text-[#111111] hover:border-[#0022ff] transition-colors"
           >
             <span>View all</span>
             <ArrowRight className="w-4 h-4" />

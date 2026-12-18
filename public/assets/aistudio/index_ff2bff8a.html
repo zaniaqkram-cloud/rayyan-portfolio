@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f5f5f5">
+<title>Union — Particle Field</title>
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #f5f5f5;
+    --ink: #111111;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { width: 100%; height: 100%; margin: 0; }
+  html { background: var(--bg); }
+  body {
+    position: relative;
+    overflow: hidden;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior: none;
+  }
+
+  /* Subtle dot grid, painted behind the transparent particle canvas. */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image: radial-gradient(circle, rgba(17, 17, 17, 0.13) 0.8px, transparent 1px);
+    background-size: 24px 24px;
+    background-position: center;
+  }
+
+  .stage {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  /* Static SVG: visible while loading, for no-JS, and for reduced motion. */
+  .fallback {
+    position: absolute;
+    z-index: 1;
+    left: var(--logo-x, 50%);
+    top: var(--logo-y, 50%);
+    width: var(--logo-w, min(82vw, 78vh));
+    height: var(--logo-h, auto);
+    aspect-ratio: 3495 / 3694;
+    display: block;
+    object-fit: contain;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-drag: none;
+    opacity: 1;
+    transition: opacity 0.35s ease;
+  }
+
+  .particle-canvas {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: block;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    cursor: crosshair;
+    outline: none;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  body.is-live:not(.is-reduced) .particle-canvas { opacity: 1; }
+  body.is-live:not(.is-reduced) .fallback { opacity: 0; }
+
+  /* ==========================================================================
+     OPTIONAL CONTROL BAR — delete this CSS block, the markup after </main>,
+     and the initControls() block at the bottom of the <script> to ship only
+     the canvas + dot grid + static fallback.
+     ========================================================================== */
+  [hidden] { display: none !important; }
+  .controls, .controls-reveal { display: none; }
+  body.is-live:not(.is-reduced) .controls { display: flex; }
+  body.is-live:not(.is-reduced) .controls-reveal { display: inline-flex; }
+
+  .controls {
+    --accent: #0022ff;
+    position: fixed;
+    right: max(12px, env(safe-area-inset-right));
+    bottom: max(12px, env(safe-area-inset-bottom));
+    z-index: 10;
+    align-items: center;
+    gap: 10px;
+    max-width: calc(100vw - 16px);
+    padding: 7px 8px 7px 12px;
+    border: 1px solid rgba(17, 17, 17, 0.08);
+    border-radius: 14px;
+    background: rgba(250, 250, 250, 0.84);
+    box-shadow: 0 1px 1px rgba(17, 17, 17, 0.04), 0 8px 24px rgba(17, 17, 17, 0.07);
+    -webkit-backdrop-filter: blur(14px) saturate(1.2);
+    backdrop-filter: blur(14px) saturate(1.2);
+    color: var(--ink);
+    font-size: 8.5px;
+    line-height: 1;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: manipulation;
+  }
+
+  .ctrl {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .ctrl--density { width: 64px; }
+  .ctrl--size { width: 50px; }
+  .ctrl--dispersion { width: 96px; }
+
+  .ctrl__top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4px;
+    white-space: nowrap;
+  }
+  .ctrl__name {
+    color: rgba(17, 17, 17, 0.56);
+    font-size: 8px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .ctrl__val {
+    color: rgba(17, 17, 17, 0.88);
+    font-size: 8.5px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0;
+  }
+
+  .ctrl__range {
+    -webkit-appearance: none;
+    appearance: none;
+    display: block;
+    width: 100%;
+    height: 12px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    cursor: pointer;
+    --fill: 50%;
+  }
+  .ctrl__range::-webkit-slider-runnable-track {
+    width: 100%;
+    height: 2px;
+    border-radius: 999px;
+    background: linear-gradient(to right,
+      var(--accent) 0, var(--accent) var(--fill),
+      rgba(17, 17, 17, 0.14) var(--fill), rgba(17, 17, 17, 0.14) 100%);
+  }
+  .ctrl__range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 10px;
+    height: 10px;
+    margin-top: -4px;
+    border: 2px solid #fafafa;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 1px rgba(17, 17, 17, 0.12), 0 1px 2px rgba(17, 17, 17, 0.18);
+    transition: transform 0.15s ease;
+  }
+  .ctrl__range:hover::-webkit-slider-thumb,
+  .ctrl__range:active::-webkit-slider-thumb { transform: scale(1.15); }
+  .ctrl__range::-moz-range-track {
+    width: 100%;
+    height: 2px;
+    border-radius: 999px;
+    background: rgba(17, 17, 17, 0.14);
+  }
+  .ctrl__range::-moz-range-progress {
+    height: 2px;
+    border-radius: 999px;
+    background: var(--accent);
+  }
+  .ctrl__range::-moz-range-thumb {
+    width: 8px;
+    height: 8px;
+    border: 2px solid #fafafa;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 1px rgba(17, 17, 17, 0.12), 0 1px 2px rgba(17, 17, 17, 0.18);
+    transition: transform 0.15s ease;
+  }
+  .ctrl__range:hover::-moz-range-thumb,
+  .ctrl__range:active::-moz-range-thumb { transform: scale(1.15); }
+  .ctrl__range:focus-visible { outline: none; }
+  .ctrl__range:focus-visible::-webkit-slider-thumb {
+    box-shadow: 0 0 0 2px #fafafa, 0 0 0 4px var(--accent);
+  }
+  .ctrl__range:focus-visible::-moz-range-thumb {
+    box-shadow: 0 0 0 2px #fafafa, 0 0 0 4px var(--accent);
+  }
+
+  .color-toggle,
+  .icon-btn,
+  .controls-reveal {
+    -webkit-appearance: none;
+    appearance: none;
+    flex: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    color: var(--ink);
+    font: inherit;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .color-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    width: 36px;
+    height: 26px;
+    border-radius: 999px;
+    background: rgba(17, 17, 17, 0.055);
+  }
+  .swatch {
+    display: block;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    opacity: 0.42;
+    transition: opacity 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+  }
+  .swatch--blue { background: #0022ff; }
+  .swatch--ink { background: #111111; }
+  .swatch.is-active { opacity: 1; transform: scale(1.08); }
+  .swatch--blue.is-active { box-shadow: 0 0 0 1.5px #fbfbfb, 0 0 0 2.5px #0022ff; }
+  .swatch--ink.is-active { box-shadow: 0 0 0 1.5px #fbfbfb, 0 0 0 2.5px #111111; }
+
+  .icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 9px;
+    background: transparent;
+    color: rgba(17, 17, 17, 0.52);
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+  .icon-btn:hover { background: rgba(17, 17, 17, 0.06); color: var(--ink); }
+  .icon-btn svg { width: 11px; height: 11px; display: block; }
+
+  .controls-reveal {
+    position: fixed;
+    right: max(12px, env(safe-area-inset-right));
+    bottom: max(12px, env(safe-area-inset-bottom));
+    z-index: 10;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border: 1px solid rgba(17, 17, 17, 0.08);
+    border-radius: 50%;
+    background: rgba(250, 250, 250, 0.84);
+    box-shadow: 0 1px 1px rgba(17, 17, 17, 0.04), 0 8px 24px rgba(17, 17, 17, 0.07);
+    -webkit-backdrop-filter: blur(14px) saturate(1.2);
+    backdrop-filter: blur(14px) saturate(1.2);
+    color: rgba(17, 17, 17, 0.62);
+    transition: color 0.2s ease, transform 0.2s ease;
+  }
+  .controls-reveal:hover { color: var(--ink); transform: translateY(-1px); }
+  .controls-reveal svg { width: 15px; height: 15px; display: block; }
+
+  .color-toggle:focus-visible,
+  .icon-btn:focus-visible,
+  .controls-reveal:focus-visible {
+    outline: 2px solid var(--accent, #0022ff);
+    outline-offset: 2px;
+  }
+
+  @media (max-width: 440px) {
+    .controls {
+      left: 8px;
+      right: 8px;
+      bottom: max(8px, env(safe-area-inset-bottom));
+      max-width: none;
+      gap: 8px;
+      padding: 8px 8px 8px 10px;
+    }
+    .ctrl { flex: 1 1 0; width: auto; min-width: 0; }
+    .ctrl__val { display: none; }
+    .ctrl__name { font-size: 8px; letter-spacing: 0.045em; }
+    .controls-reveal {
+      right: max(8px, env(safe-area-inset-right));
+      bottom: max(8px, env(safe-area-inset-bottom));
+    }
+  }
+  /* ============================ END CONTROL BAR ============================ */
+
+  @media (prefers-reduced-motion: reduce) {
+    .particle-canvas,
+    .controls,
+    .controls-reveal {
+      display: none !important;
+    }
+    .fallback,
+    .particle-canvas {
+      transition: none !important;
+    }
+    .fallback { opacity: 1 !important; }
+  }
+</style>
+</head>
+<body>
+  <main class="stage" id="stage" aria-label="Union particle field">
+    <img class="fallback" id="fallback" src="./Union.svg" width="3495" height="3694" alt="Union mark" draggable="false">
+    <canvas class="particle-canvas" id="particle-canvas" role="img"
+      aria-label="Interactive particle rendering of the Union mark. Move your cursor or drag a finger across it."></canvas>
+  </main>
+
+  <!-- OPTIONAL CONTROL BAR (remove with its CSS and initControls()) -->
+  <aside class="controls" id="controls" aria-label="Particle controls" hidden>
+    <label class="ctrl ctrl--density">
+      <span class="ctrl__top"><span class="ctrl__name">Density</span><output class="ctrl__val" id="density-val" for="density">1.00×</output></span>
+      <input class="ctrl__range" id="density" type="range" min="0.55" max="1.5" step="0.05" value="1" aria-label="Particle density">
+    </label>
+    <label class="ctrl ctrl--size">
+      <span class="ctrl__top"><span class="ctrl__name">Size</span><output class="ctrl__val" id="size-val" for="size">1.00×</output></span>
+      <input class="ctrl__range" id="size" type="range" min="0.45" max="2" step="0.05" value="1" aria-label="Particle size">
+    </label>
+    <label class="ctrl ctrl--dispersion">
+      <span class="ctrl__top"><span class="ctrl__name">Dispersion</span><output class="ctrl__val" id="dispersion-val" for="dispersion">128px</output></span>
+      <input class="ctrl__range" id="dispersion" type="range" min="56" max="224" step="4" value="128" aria-label="Cursor dispersion radius in pixels">
+    </label>
+    <button class="color-toggle" id="color-toggle" type="button" data-color="blue"
+      aria-label="Switch particle color to #111111" title="Particle color: #0022ff">
+      <span class="swatch swatch--blue is-active" aria-hidden="true"></span>
+      <span class="swatch swatch--ink" aria-hidden="true"></span>
+    </button>
+    <button class="icon-btn" id="hide-controls" type="button" aria-label="Hide controls" title="Hide controls (H)">
+      <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true">
+        <path d="M2.5 2.5l7 7M9.5 2.5l-7 7"/>
+      </svg>
+    </button>
+  </aside>
+  <button class="controls-reveal" id="show-controls" type="button" aria-label="Show particle controls" title="Show controls (H)" hidden>
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true">
+      <path d="M1.5 4h5.2M10.3 4h4.2M1.5 8h.9M5.6 8h8.9M1.5 12h6.8M11.7 12h2.8"/>
+      <circle cx="8.5" cy="4" r="1.8"/><circle cx="4" cy="8" r="1.8"/><circle cx="10" cy="12" r="1.7"/>
+    </svg>
+  </button>
+  <!-- END OPTIONAL CONTROL BAR -->
+
+  <script>
+  (() => {
+    'use strict';
+
+    /* ======================================================================
+       CORE PARTICLE LOGO — self-contained; depends only on <canvas> + SVG.
+       ====================================================================== */
+
+    const SVG_URL = './Union.svg';
+    // Exact copy of the attached Union.svg, used only if the browser blocks
+    // canvas pixel reads from ./Union.svg (e.g. Chrome opened via file://).
+    const FALLBACK_SVG_DATA_URI = 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzQ5NSIgaGVpZ2h0PSIzNjk0IiB2aWV3Qm94PSIwIDAgMzQ5NSAzNjk0IiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgo8cGF0aCBkPSJNOTkzLjE1NSAzNjg2Ljg0TDk5NC4zNzQgMzY4OC4wNkw5ODguNTI1IDM2OTMuOTdIMFYyNzQ1LjY0TDk5My4xNTUgMzY4Ni44NFpNMjk4Ni4wNiAyMzc3Ljg3QzMyNjYuNiAyMzc3Ljg3IDM0OTQuMDMgMjYwNS4yOSAzNDk0LjAzIDI4ODUuODNWMzY5My45N0gyMTgzLjE4VjIzNzcuODdIMjk4Ni4wNlpNMjkwNS4yNCAwQzMxNTguMjYgMC4wMDAxMTY1MTMgMzM3OC42OSAxMzkuNTUxIDM0OTMuNzUgMzQ1Ljg3OUw4NjMuOTE5IDMwMDUuMDhMMjE5Ljg1OSAyMzk0LjcxTDEwMDIuODQgMTYwMi4zNEMxMDEzLjIxIDE1OTQuNTggMTAyMi4zOCAxNTg1LjMxIDEwMzAgMTU3NC44NUMxMDQ1LjU4IDE1NTMuNSAxMDU0Ljc3IDE1MjcuMTkgMTA1NC43NyAxNDk4Ljc0QzEwNTQuNzcgMTQzMi42NiAxMDA1LjE5IDEzNzguMTYgOTQxLjIwMSAxMzcwLjQxQzkzNi4wNDkgMTM2OS43OSA5MzAuODE0IDEzNjkuNDcgOTI1LjQ5OCAxMzY5LjQ3QzkyMC4xODMgMTM2OS40NyA5MTQuOTM1IDEzNjkuNzkgOTA5Ljc4MiAxMzcwLjQxSDAuNjI1VjBIMjkwNS4yNFoiIGZpbGw9IiMwMDIyRkYiLz4KPC9zdmc+Cg==';
+    const SVG_ASPECT = 3495 / 3694;
+
+    const DEFAULTS = Object.freeze({
+      density: 1,
+      size: 1,
+      dispersion: 128,
+      color: '#0022ff'
+    });
+    const COLORS = Object.freeze(['#0022ff', '#111111']);
+
+    const SAMPLE_EDGE = 1200;   // longest edge of the offscreen sampling canvas
+    const BASE_COLUMNS = 82;    // particle columns across the mark at density 1
+    const BASE_RADIUS = 0.195;  // dot radius as a fraction of grid spacing
+    const MAX_DPR = 3;
+    const SPRING = 105;         // spring stiffness (1/s^2)
+    const DAMPING = 10.5;       // velocity damping (1/s)
+    const PUSH = 9000;          // repulsion acceleration at cursor centre (px/s^2)
+    const MAX_DT = 1 / 30;
+    const QUIET_FRAMES = 12;
+    const VEL_EPS2 = 0.0025;
+    const DISP_EPS2 = 0.01;
+    const TAU = Math.PI * 2;
+
+    function clamp(value, min, max) {
+      return Math.min(max, Math.max(min, value));
+    }
+
+    function makeOffscreen(width, height) {
+      if (typeof OffscreenCanvas !== 'undefined') return new OffscreenCanvas(width, height);
+      const c = document.createElement('canvas');
+      c.width = width;
+      c.height = height;
+      return c;
+    }
+
+    function loadImage(src) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.decoding = 'async';
+        img.onload = () => resolve(img);
+        img.onerror = () => reject(new Error('Could not load ' + src.slice(0, 64)));
+        img.src = src;
+      });
+    }
+
+    // Draw ./Union.svg into an offscreen canvas, read pixels back, and keep a
+    // compact alpha mask (alpha > 128). No text, fonts or hand-authored paths.
+    function rasterizeToMask(img) {
+      const naturalW = img.naturalWidth || img.naturalHeight * SVG_ASPECT || 3495;
+      const naturalH = img.naturalHeight || naturalW / SVG_ASPECT || 3694;
+      const aspect = naturalW / naturalH;
+      let w, h;
+      if (aspect >= 1) {
+        w = SAMPLE_EDGE;
+        h = Math.max(1, Math.round(SAMPLE_EDGE / aspect));
+      } else {
+        h = SAMPLE_EDGE;
+        w = Math.max(1, Math.round(SAMPLE_EDGE * aspect));
+      }
+      const off = makeOffscreen(w, h);
+      const octx = off.getContext('2d', { willReadFrequently: true });
+      if (!octx) throw new Error('2D canvas is unavailable');
+      octx.clearRect(0, 0, w, h);
+      octx.drawImage(img, 0, 0, w, h);
+      const pixels = octx.getImageData(0, 0, w, h).data;
+      const bits = new Uint8Array(w * h);
+      let filled = 0;
+      for (let i = 0, p = 3; i < bits.length; i += 1, p += 4) {
+        if (pixels[p] > 128) {
+          bits[i] = 1;
+          filled += 1;
+        }
+      }
+      return { width: w, height: h, bits, filled, coverage: filled / bits.length };
+    }
+
+    async function loadMask() {
+      let firstError = null;
+      try {
+        const img = await loadImage(SVG_URL);
+        if (img.decode) await img.decode().catch(() => {});
+        return rasterizeToMask(img);
+      } catch (error) {
+        firstError = error;
+      }
+      // Offline / file:// safety net: still raster-sample (never text-render).
+      try {
+        const img = await loadImage(FALLBACK_SVG_DATA_URI);
+        if (img.decode) await img.decode().catch(() => {});
+        return rasterizeToMask(img);
+      } catch (error) {
+        throw firstError || error;
+      }
+    }
+
+    function createParticleUnion(canvas) {
+      const stage = canvas.parentElement;
+      const fallbackEl = document.getElementById('fallback');
+      const ctx = canvas.getContext('2d');
+      if (!ctx) throw new Error('2D canvas is unavailable');
+
+      const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+      const settings = {
+        density: DEFAULTS.density,
+        size: DEFAULTS.size,
+        dispersion: DEFAULTS.dispersion,
+        color: DEFAULTS.color
+      };
+
+      const view = { w: 0, h: 0, dpr: 1, logoX: 0, logoY: 0, logoW: 0, logoH: 0 };
+
+      let mask = null;
+      let maskReady = false;
+      let particles = [];
+      let radius = 1;
+      let isReduced = motionQuery.matches;
+      let isLive = false;
+      let destroyed = false;
+
+      const pointers = new Map();
+      let rafId = 0;
+      let lastTime = 0;
+      let quietFrames = 0;
+      let layoutRaf = 0;
+      let resizeObserver = null;
+      let dprPollId = 0;
+
+      function currentDpr() {
+        return clamp(window.devicePixelRatio || 1, 0.5, MAX_DPR);
+      }
+
+      /* ---------- sizing (DPR-aware, ResizeObserver-safe) ---------- */
+
+      function applyLayout() {
+        layoutRaf = 0;
+        if (destroyed) return;
+        const rect = stage.getBoundingClientRect();
+        const w = Math.round(rect.width);
+        const h = Math.round(rect.height);
+        if (w < 2 || h < 2) return;
+        const dpr = currentDpr();
+        if (w === view.w && h === view.h && dpr === view.dpr && view.logoW > 0) return;
+
+        view.w = w;
+        view.h = h;
+        view.dpr = dpr;
+
+        // Fit the mark inside the viewport. The extra bottom padding keeps
+        // the corner control bar from ever sitting on top of the artwork.
+        const padX = Math.max(14, Math.min(w * 0.075, 100));
+        const padTop = Math.max(16, Math.min(h * 0.075, 84));
+        const padBottom = Math.max(padTop, 68);
+        const availW = Math.max(1, w - padX * 2);
+        const availH = Math.max(1, h - padTop - padBottom);
+        let logoH = availH;
+        let logoW = logoH * SVG_ASPECT;
+        if (logoW > availW) {
+          logoW = availW;
+          logoH = logoW / SVG_ASPECT;
+        }
+        view.logoW = logoW;
+        view.logoH = logoH;
+        view.logoX = (w - logoW) / 2;
+        view.logoY = padTop + (availH - logoH) / 2;
+
+        // Keep the static fallback aligned pixel-for-pixel with the particles.
+        stage.style.setProperty('--logo-x', (view.logoX + logoW / 2).toFixed(2) + 'px');
+        stage.style.setProperty('--logo-y', (view.logoY + logoH / 2).toFixed(2) + 'px');
+        stage.style.setProperty('--logo-w', logoW.toFixed(2) + 'px');
+        stage.style.setProperty('--logo-h', logoH.toFixed(2) + 'px');
+
+        canvas.width = Math.max(1, Math.round(w * dpr));
+        canvas.height = Math.max(1, Math.round(h * dpr));
+
+        if (mask) {
+          buildParticles();
+          if (isLive) {
+            draw();
+            wake();
+          }
+        }
+      }
+
+      function requestLayout() {
+        if (layoutRaf || destroyed) return;
+        layoutRaf = requestAnimationFrame(applyLayout);
+      }
+
+      // resize + ResizeObserver handle CSS-size changes instantly. Some zoom /
+      // monitor-scale changes only alter devicePixelRatio, so poll it cheaply.
+      function checkDpr() {
+        if (destroyed) return;
+        if (Math.abs(currentDpr() - view.dpr) > 0.001) requestLayout();
+      }
+
+      /* ---------- particle generation from the sampled alpha mask ---------- */
+
+      function buildParticles() {
+        if (!mask || view.logoW <= 0) return;
+        const { logoX, logoY, logoW, logoH } = view;
+        const cols = Math.max(4, Math.round(BASE_COLUMNS * settings.density));
+        const cellW = logoW / cols;
+        const rows = Math.max(4, Math.round(logoH / cellW));
+        const cellH = logoH / rows;
+        radius = Math.sqrt(cellW * cellH) * BASE_RADIUS; // unscaled base radius
+
+        const next = [];
+        const mw = mask.width;
+        const mh = mask.height;
+        const bits = mask.bits;
+        for (let row = 0; row < rows; row += 1) {
+          const my = Math.min(mh - 1, Math.floor(((row + 0.5) / rows) * mh));
+          const py = logoY + (row + 0.5) * cellH;
+          const rowOffset = my * mw;
+          for (let col = 0; col < cols; col += 1) {
+            const mx = Math.min(mw - 1, Math.floor(((col + 0.5) / cols) * mw));
+            if (bits[rowOffset + mx]) {
+              const px = logoX + (col + 0.5) * cellW;
+              next.push({ ox: px, oy: py, x: px, y: py, vx: 0, vy: 0 });
+            }
+          }
+        }
+        particles = next;
+        quietFrames = 0;
+        canvas.dataset.particles = String(particles.length);
+      }
+
+      /* ---------- rendering ---------- */
+
+      function draw() {
+        if (view.w < 2 || view.h < 2) return;
+        ctx.setTransform(view.dpr, 0, 0, view.dpr, 0, 0);
+        ctx.clearRect(0, 0, view.w, view.h);
+        if (!particles.length) return;
+        const r = Math.max(0.25, radius * settings.size);
+        ctx.fillStyle = settings.color;
+        ctx.beginPath();
+        for (let i = 0; i < particles.length; i += 1) {
+          const p = particles[i];
+          ctx.moveTo(p.x + r, p.y);
+          ctx.arc(p.x, p.y, r, 0, TAU);
+        }
+        ctx.fill();
+      }
+
+      /* ---------- physics: cursor repulsion + spring return ---------- */
+
+      function step(dt) {
+        const pts = Array.from(pointers.values());
+        const pointerCount = pts.length;
+        const reach = settings.dispersion;
+        const reach2 = reach * reach;
+        const damp = Math.exp(-DAMPING * dt);
+        let maxDisp2 = 0;
+        let maxVel2 = 0;
+
+        for (let i = 0; i < particles.length; i += 1) {
+          const p = particles[i];
+          let ax = (p.ox - p.x) * SPRING;
+          let ay = (p.oy - p.y) * SPRING;
+
+          for (let k = 0; k < pointerCount; k += 1) {
+            const pt = pts[k];
+            const dx = p.x - pt.x;
+            const dy = p.y - pt.y;
+            const d2 = dx * dx + dy * dy;
+            if (d2 < reach2) {
+              const d = Math.sqrt(d2);
+              const falloff = 1 - d / reach;
+              const force = PUSH * falloff * falloff;
+              if (d > 0.0001) {
+                ax += (dx / d) * force;
+                ay += (dy / d) * force;
+              }
+            }
+          }
+
+          p.vx = (p.vx + ax * dt) * damp;
+          p.vy = (p.vy + ay * dt) * damp;
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+
+          const rx = p.x - p.ox;
+          const ry = p.y - p.oy;
+          const disp2 = rx * rx + ry * ry;
+          const vel2 = p.vx * p.vx + p.vy * p.vy;
+          if (disp2 > maxDisp2) maxDisp2 = disp2;
+          if (vel2 > maxVel2) maxVel2 = vel2;
+        }
+        return { maxDisp2, maxVel2 };
+      }
+
+      function wake() {
+        if (destroyed || !isLive || isReduced || rafId) return;
+        quietFrames = 0;
+        lastTime = performance.now();
+        rafId = requestAnimationFrame(frame);
+      }
+
+      function stopLoop() {
+        if (rafId) cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+
+      function frame(now) {
+        rafId = 0;
+        if (destroyed || !isLive || isReduced) return;
+        const dt = clamp((now - lastTime) / 1000, 0, MAX_DT);
+        lastTime = now;
+
+        if (dt > 0) {
+          const stats = step(dt);
+          const hasPointers = pointers.size > 0;
+          const settled = stats.maxVel2 < VEL_EPS2 &&
+            (hasPointers || stats.maxDisp2 < DISP_EPS2);
+          quietFrames = settled ? quietFrames + 1 : 0;
+
+          if (quietFrames >= QUIET_FRAMES) {
+            quietFrames = 0;
+            if (!hasPointers) {
+              for (let i = 0; i < particles.length; i += 1) {
+                const p = particles[i];
+                p.x = p.ox;
+                p.y = p.oy;
+                p.vx = 0;
+                p.vy = 0;
+              }
+            }
+            draw();
+            return; // sleep until the next pointer / resize / setting change
+          }
+        }
+
+        draw();
+        rafId = requestAnimationFrame(frame);
+      }
+
+      /* ---------- pointer input (mouse + touch + pen) ---------- */
+
+      function updatePointer(event) {
+        const rect = canvas.getBoundingClientRect();
+        pointers.set(event.pointerId, {
+          x: event.clientX - rect.left,
+          y: event.clientY - rect.top
+        });
+      }
+
+      function removePointer(event) {
+        if (pointers.delete(event.pointerId)) wake();
+      }
+
+      function onPointerEnter(event) {
+        if (event.pointerType !== 'mouse') return;
+        updatePointer(event);
+        wake();
+      }
+
+      function onPointerDown(event) {
+        updatePointer(event);
+        if (event.pointerType !== 'mouse') {
+          try { canvas.setPointerCapture(event.pointerId); } catch (error) { /* noop */ }
+        }
+        if (event.cancelable) event.preventDefault();
+        wake();
+      }
+
+      function onPointerMove(event) {
+        if (pointers.has(event.pointerId) || event.pointerType === 'mouse' || event.buttons > 0) {
+          updatePointer(event);
+          wake();
+        }
+      }
+
+      function onPointerUp(event) {
+        if (event.pointerType !== 'mouse') removePointer(event);
+      }
+
+      function onPointerLeave(event) {
+        if (event.pointerType !== 'touch') removePointer(event);
+      }
+
+      function onPointerCancel(event) {
+        removePointer(event);
+      }
+
+      function clearPointers() {
+        if (!pointers.size) return;
+        pointers.clear();
+        wake();
+      }
+
+      function onVisibilityChange() {
+        if (document.hidden) {
+          pointers.clear();
+          stopLoop();
+        } else if (isLive && !isReduced) {
+          draw();
+          wake();
+        }
+      }
+
+      canvas.addEventListener('pointerenter', onPointerEnter);
+      canvas.addEventListener('pointerdown', onPointerDown);
+      canvas.addEventListener('pointermove', onPointerMove);
+      canvas.addEventListener('pointerup', onPointerUp);
+      canvas.addEventListener('pointercancel', onPointerCancel);
+      canvas.addEventListener('pointerleave', onPointerLeave);
+      canvas.addEventListener('lostpointercapture', removePointer);
+      canvas.addEventListener('contextmenu', (event) => event.preventDefault());
+      window.addEventListener('blur', clearPointers);
+      document.addEventListener('visibilitychange', onVisibilityChange);
+
+      /* ---------- motion preference / live state ---------- */
+
+      function clearCanvas() {
+        if (view.w < 2) return;
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+
+      function syncMotionState() {
+        isReduced = motionQuery.matches;
+        isLive = maskReady && !isReduced && !destroyed;
+        document.body.classList.toggle('is-reduced', isReduced);
+        document.body.classList.toggle('is-live', isLive);
+        canvas.dataset.state = isLive ? 'live' : (isReduced ? 'reduced' : 'loading');
+        canvas.setAttribute('aria-hidden', isLive ? 'false' : 'true');
+        if (fallbackEl) fallbackEl.setAttribute('aria-hidden', isLive ? 'true' : 'false');
+
+        if (isLive) {
+          draw();
+          quietFrames = 0;
+          wake();
+        } else {
+          stopLoop();
+          pointers.clear();
+          quietFrames = 0;
+          clearCanvas();
+        }
+      }
+
+      function onMotionChange() {
+        if (!motionQuery.matches && mask) buildParticles();
+        syncMotionState();
+      }
+
+      /* ---------- public API (used by the optional control bar) ---------- */
+
+      function setDensity(value) {
+        settings.density = clamp(Number(value) || DEFAULTS.density, 0.25, 3);
+        if (!mask) return;
+        buildParticles();
+        if (isLive) {
+          draw();
+          if (pointers.size) wake();
+        }
+      }
+
+      function setParticleSize(value) {
+        settings.size = clamp(Number(value) || DEFAULTS.size, 0.1, 4);
+        if (isLive) draw();
+      }
+
+      function setDispersion(value) {
+        settings.dispersion = clamp(Number(value) || DEFAULTS.dispersion, 8, 600);
+        if (isLive && pointers.size) wake();
+      }
+
+      function setColor(value) {
+        const next = String(value).toLowerCase();
+        if (!COLORS.includes(next)) return;
+        settings.color = next;
+        if (isLive) draw();
+      }
+
+      function getSettings() {
+        return Object.assign({}, settings);
+      }
+
+      function destroy() {
+        destroyed = true;
+        stopLoop();
+        if (layoutRaf) cancelAnimationFrame(layoutRaf);
+        layoutRaf = 0;
+        if (resizeObserver) resizeObserver.disconnect();
+        if (dprPollId) clearInterval(dprPollId);
+        motionQuery.removeEventListener('change', onMotionChange);
+        window.removeEventListener('resize', requestLayout);
+        window.removeEventListener('blur', clearPointers);
+        document.removeEventListener('visibilitychange', onVisibilityChange);
+        canvas.removeEventListener('pointerenter', onPointerEnter);
+        canvas.removeEventListener('pointerdown', onPointerDown);
+        canvas.removeEventListener('pointermove', onPointerMove);
+        canvas.removeEventListener('pointerup', onPointerUp);
+        canvas.removeEventListener('pointercancel', onPointerCancel);
+        canvas.removeEventListener('pointerleave', onPointerLeave);
+        canvas.removeEventListener('lostpointercapture', removePointer);
+        document.body.classList.remove('is-live', 'is-reduced');
+      }
+
+      /* ---------- boot ---------- */
+
+      document.body.classList.toggle('is-reduced', isReduced);
+      applyLayout();
+      dprPollId = window.setInterval(checkDpr, 250);
+
+      if (typeof ResizeObserver !== 'undefined') {
+        resizeObserver = new ResizeObserver(requestLayout);
+        resizeObserver.observe(stage);
+      }
+      window.addEventListener('resize', requestLayout);
+      motionQuery.addEventListener('change', onMotionChange);
+
+      loadMask()
+        .then((result) => {
+          if (destroyed) return;
+          mask = result;
+          maskReady = true;
+          buildParticles();
+          syncMotionState();
+        })
+        .catch((error) => {
+          canvas.dataset.state = 'error';
+          console.error('[Union particles] Could not sample ' + SVG_URL, error);
+        });
+
+      return {
+        setDensity,
+        setParticleSize,
+        setDispersion,
+        setColor,
+        getSettings,
+        getParticleCount: () => particles.length,
+        destroy
+      };
+    }
+
+    const canvas = document.getElementById('particle-canvas');
+    const particleField = canvas ? createParticleUnion(canvas) : null;
+    window.unionParticles = particleField;
+
+    /* ======================================================================
+       OPTIONAL CONTROL BAR — remove this block to keep only the particle core.
+       ====================================================================== */
+
+    function initControls(field) {
+      const controls = document.getElementById('controls');
+      const showBtn = document.getElementById('show-controls');
+      const hideBtn = document.getElementById('hide-controls');
+      const colorBtn = document.getElementById('color-toggle');
+      if (!field || !controls || !showBtn || !hideBtn || !colorBtn) return;
+
+      const density = document.getElementById('density');
+      const size = document.getElementById('size');
+      const dispersion = document.getElementById('dispersion');
+      const densityVal = document.getElementById('density-val');
+      const sizeVal = document.getElementById('size-val');
+      const dispersionVal = document.getElementById('dispersion-val');
+      if (!density || !size || !dispersion) return;
+
+      const COLOR_HEX = { blue: '#0022ff', ink: '#111111' };
+      let colorMode = 'blue';
+      let hiddenByUser = false;
+
+      function styleRange(input) {
+        const min = Number(input.min);
+        const max = Number(input.max);
+        const pct = clamp((Number(input.value) - min) / (max - min), 0, 1) * 100;
+        input.style.setProperty('--fill', pct.toFixed(2) + '%');
+      }
+
+      function setOutput(output, input, text) {
+        if (output) output.textContent = text;
+        input.setAttribute('aria-valuetext', text.replace('×', ' times').replace('px', ' pixels'));
+      }
+
+      function updateDensity() {
+        const value = Number(density.value);
+        styleRange(density);
+        setOutput(densityVal, density, value.toFixed(2) + '×');
+        field.setDensity(value);
+      }
+
+      function updateSize() {
+        const value = Number(size.value);
+        styleRange(size);
+        setOutput(sizeVal, size, value.toFixed(2) + '×');
+        field.setParticleSize(value);
+      }
+
+      function updateDispersion() {
+        const value = Number(dispersion.value);
+        styleRange(dispersion);
+        setOutput(dispersionVal, dispersion, Math.round(value) + 'px');
+        field.setDispersion(value);
+      }
+
+      function applyColor(nextMode) {
+        colorMode = nextMode === 'ink' ? 'ink' : 'blue';
+        const hex = COLOR_HEX[colorMode];
+        const otherMode = colorMode === 'blue' ? 'ink' : 'blue';
+        field.setColor(hex);
+        controls.dataset.color = colorMode;
+        controls.style.setProperty('--accent', hex);
+        colorBtn.dataset.color = colorMode;
+        colorBtn.setAttribute('aria-label', 'Switch particle color to ' + COLOR_HEX[otherMode]);
+        colorBtn.title = 'Particle color: ' + hex;
+        colorBtn.querySelectorAll('.swatch').forEach((swatch) => {
+          swatch.classList.toggle('is-active', swatch.classList.contains('swatch--' + colorMode));
+        });
+      }
+
+      function setHidden(hide, moveFocus) {
+        hiddenByUser = Boolean(hide);
+        controls.hidden = hiddenByUser;
+        showBtn.hidden = !hiddenByUser;
+        showBtn.setAttribute('aria-expanded', String(!hiddenByUser));
+        if (moveFocus) {
+          const target = hiddenByUser ? showBtn : density;
+          target.focus({ preventScroll: true });
+        }
+      }
+
+      density.addEventListener('input', updateDensity);
+      size.addEventListener('input', updateSize);
+      dispersion.addEventListener('input', updateDispersion);
+      colorBtn.addEventListener('click', () => {
+        applyColor(colorMode === 'blue' ? 'ink' : 'blue');
+      });
+      hideBtn.addEventListener('click', () => setHidden(true, true));
+      showBtn.addEventListener('click', () => setHidden(false, true));
+
+      hideBtn.setAttribute('aria-controls', 'controls');
+      showBtn.setAttribute('aria-controls', 'controls');
+      showBtn.setAttribute('aria-expanded', 'true');
+
+      document.addEventListener('keydown', (event) => {
+        if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey) return;
+        if (typeof event.key !== 'string' || event.key.toLowerCase() !== 'h') return;
+        const target = event.target;
+        if (target instanceof Element &&
+            (target.closest('input, textarea, select, [contenteditable="true"]'))) return;
+        event.preventDefault();
+        setHidden(!hiddenByUser, false);
+      });
+
+      // Sync UI with the core defaults, then reveal the bar.
+      density.value = String(field.getSettings().density);
+      size.value = String(field.getSettings().size);
+      dispersion.value = String(field.getSettings().dispersion);
+      applyColor('blue');
+      updateDensity();
+      updateSize();
+      updateDispersion();
+      setHidden(false, false);
+    }
+
+    initControls(window.unionParticles);
+  })();
+  </script>
+</body>
+</html>

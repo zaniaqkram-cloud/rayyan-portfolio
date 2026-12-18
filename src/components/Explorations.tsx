@@ -80,6 +80,7 @@ export function Explorations({ onSelectExploration }: ExplorationsProps) {
 
   const renderCard = (item: ExplorationItem) => {
     const imgFailed = item.image ? failedImages[item.id] : true;
+    const isPhoto = Boolean(item.image && !imgFailed);
 
     return (
       <button
@@ -88,9 +89,9 @@ export function Explorations({ onSelectExploration }: ExplorationsProps) {
         onClick={() => onSelectExploration(item)}
         aria-label={`Inspect exploration: ${item.title}`}
         style={{ transform: `rotate(${item.rotation}deg)` }}
-        className="group relative aspect-square w-full max-w-[320px] rounded-2xl overflow-hidden bg-surface border border-stroke shadow-2xl transition-transform duration-500 hover:scale-[1.03] hover:rotate-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#89AACC] cursor-pointer"
+        className="group relative aspect-square w-full max-w-[320px] rounded-2xl overflow-hidden bg-white/80 border border-[#111111]/12 shadow-lg shadow-[#111111]/8 transition-transform duration-500 hover:scale-[1.03] hover:rotate-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0022ff] cursor-pointer"
       >
-        {item.image && !imgFailed ? (
+        {isPhoto ? (
           <img
             src={item.image}
             alt={`${item.title} visual exploration`}
@@ -101,17 +102,25 @@ export function Explorations({ onSelectExploration }: ExplorationsProps) {
         ) : item.svgMotif ? (
           <ExplorationVectorArt motif={item.svgMotif} />
         ) : (
-          <div className="w-full h-full bg-surface flex items-center justify-center p-6">
-            <span className="font-display italic text-xl text-text-primary">{item.title}</span>
+          <div className="w-full h-full bg-white/80 flex items-center justify-center p-6">
+            <span className="font-display italic text-xl text-[#111111]">{item.title}</span>
           </div>
         )}
 
         <div
           aria-hidden="true"
-          className="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-black/85 via-black/40 to-transparent opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-300 text-left"
+          className={`absolute inset-x-0 bottom-0 p-4 opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-300 text-left ${
+            isPhoto
+              ? 'bg-gradient-to-t from-black/80 via-black/40 to-transparent'
+              : 'bg-gradient-to-t from-[#f5f5f5]/95 via-[#f5f5f5]/80 to-transparent'
+          }`}
         >
-          <p className="text-sm font-display italic text-text-primary">{item.title}</p>
-          <p className="text-[11px] text-muted">{item.medium}</p>
+          <p className={`text-sm font-display italic ${isPhoto ? 'text-[#f5f5f5]' : 'text-[#111111]'}`}>
+            {item.title}
+          </p>
+          <p className={`text-[11px] ${isPhoto ? 'text-white/75' : 'text-[#686868]'}`}>
+            {item.medium}
+          </p>
         </div>
       </button>
     );
@@ -130,9 +139,9 @@ export function Explorations({ onSelectExploration }: ExplorationsProps) {
       >
         <div className="pointer-events-auto max-w-md mx-auto">
           <div className="flex items-center justify-center gap-3 mb-4">
-            <span aria-hidden="true" className="w-6 h-px bg-stroke" />
+            <span aria-hidden="true" className="w-6 h-px bg-[#111111]/15" />
             <span className="text-xs text-muted uppercase tracking-[0.3em]">Explorations</span>
-            <span aria-hidden="true" className="w-6 h-px bg-stroke" />
+            <span aria-hidden="true" className="w-6 h-px bg-[#111111]/15" />
           </div>
 
           <h2 className="text-4xl md:text-6xl font-normal tracking-tight text-text-primary mb-4">
@@ -147,13 +156,13 @@ export function Explorations({ onSelectExploration }: ExplorationsProps) {
             href="https://dribbble.com"
             target="_blank"
             rel="noopener noreferrer"
-            className="relative inline-flex group rounded-full text-sm whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#89AACC]"
+            className="relative inline-flex group rounded-full text-sm whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0022ff]"
           >
             <span
               aria-hidden="true"
               className="absolute -inset-[2px] rounded-full accent-gradient opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
             />
-            <span className="relative z-10 inline-flex items-center gap-2 rounded-full border border-stroke group-hover:border-transparent bg-surface px-6 py-3 text-text-primary transition-colors duration-200">
+            <span className="relative z-10 inline-flex items-center gap-2 rounded-full border border-[#111111]/12 group-hover:border-transparent bg-white/80 backdrop-blur-md px-6 py-3 text-[#111111] transition-colors duration-200">
               <span>Explore on Dribbble</span>
               <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </span>
