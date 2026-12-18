@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { HERO_HLS_URL, ROLES } from '@/src/data/portfolioData';
 import { getNextCyclicIndex } from '@/src/utils/portfolioLogic';
+import { AnimatedGrid } from './AnimatedGrid';
 import { HlsVideo } from './HlsVideo';
 
 interface HeroProps {
@@ -75,10 +76,13 @@ export function Hero({ ready }: HeroProps) {
       {/* Dark Overlay */}
       <div aria-hidden="true" className="absolute inset-0 bg-black/20 pointer-events-none" />
 
+      {/* Animated Grid Backdrop */}
+      <AnimatedGrid fade className="z-0" />
+
       {/* Bottom Fade */}
       <div
         aria-hidden="true"
-        className="absolute bottom-0 left-0 right-0 h-48 bg-gradient-to-t from-bg to-transparent pointer-events-none"
+        className="absolute bottom-0 left-0 right-0 h-48 bg-gradient-to-t from-bg to-transparent pointer-events-none z-[1]"
       />
 
       {/* Centered Content */}
