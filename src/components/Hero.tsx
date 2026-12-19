@@ -93,7 +93,7 @@ export function Hero({ ready }: HeroProps) {
             COLLECTION &apos;26
           </p>
 
-          <h1 className="name-reveal text-6xl md:text-8xl lg:text-8xl xl:text-9xl font-display italic leading-[0.9] tracking-tight text-text-primary mb-6">
+          <h1 className="name-reveal text-[2.75rem] md:text-5xl lg:text-[3.75rem] xl:text-[5.25rem] font-display font-normal leading-[0.95] tracking-tight text-text-primary mb-6">
             Rayyan Rao
           </h1>
 

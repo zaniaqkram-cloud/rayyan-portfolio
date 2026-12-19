@@ -47,7 +47,7 @@ function AppShell() {
   const [contactOpen, setContactOpen] = useState(false);
 
   return (
-    <div className="min-h-screen bg-bg text-text-primary font-body">
+    <div className="min-h-screen bg-bg text-text-primary font-sans">
       <ScrollToTopOnRouteChange />
 
       <AnimatePresence>

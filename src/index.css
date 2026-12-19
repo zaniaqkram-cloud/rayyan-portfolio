@@ -1,6 +1,30 @@
 @import "tailwindcss";
 @plugin "tailwindcss-animate";
 
+@font-face {
+  font-family: "Overused Grotesk";
+  src: url("/fonts/OverusedGrotesk-Book.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Overused Grotesk";
+  src: url("/fonts/OverusedGrotesk-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Overused Grotesk";
+  src: url("/fonts/OverusedGrotesk-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   --bg: 0 0% 96%;
   --surface: 0 0% 100%;
@@ -8,8 +32,9 @@
   --muted: 0 0% 41%;
   --stroke: 0 0% 88%;
   --accent: 232 100% 50%;
-  --font-body: "Inter", sans-serif;
-  --font-display: "Instrument Serif", serif;
+  --font-fallback: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-sans: "Overused Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-display: "Montserrat", "Overused Grotesk", "Helvetica Neue", sans-serif;
 }
 
 @theme {
@@ -19,8 +44,9 @@
   --color-muted: hsl(var(--muted));
   --color-stroke: hsl(var(--stroke));
   --color-accent: hsl(var(--accent));
-  --font-body: "Inter", sans-serif;
-  --font-display: "Instrument Serif", serif;
+  --font-fallback: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-sans: "Overused Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-display: "Montserrat", "Overused Grotesk", "Helvetica Neue", sans-serif;
 }
 
 :root {
@@ -38,14 +64,14 @@
     scroll-behavior: smooth;
     background-color: #f5f5f5;
     color: #111111;
-    font-family: var(--font-body);
+    font-family: var(--font-sans);
     color-scheme: light;
   }
 
   body {
     background-color: #f5f5f5;
     color: #111111;
-    font-family: var(--font-body);
+    font-family: var(--font-sans);
     overflow-x: clip;
   }
 }
