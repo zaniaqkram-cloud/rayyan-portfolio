@@ -4,7 +4,7 @@ import { HERO_HLS_URL, ROLES } from '@/src/data/portfolioData';
 import { getNextCyclicIndex } from '@/src/utils/portfolioLogic';
 import { AnimatedGrid } from './AnimatedGrid';
 import { HlsVideo } from './HlsVideo';
-import { UnionParticleLogo } from './ui/union-particle-logo';
+import { Frame16ParticleLogo } from './ui/frame16-particle-logo';
 
 interface HeroProps {
   ready: boolean;
@@ -69,7 +69,7 @@ export function Hero({ ready }: HeroProps) {
     <section
       ref={heroRef}
       id="hero"
-      className="relative min-h-screen w-full overflow-hidden flex flex-col items-center justify-center bg-bg pt-20 pb-24"
+      className="relative min-h-screen w-full overflow-x-clip overflow-y-clip flex flex-col items-start justify-center bg-bg pt-20 pb-24"
     >
       {/* Background HLS Video */}
       <HlsVideo src={HERO_HLS_URL} />
@@ -86,8 +86,8 @@ export function Hero({ ready }: HeroProps) {
         className="absolute bottom-0 left-0 right-0 h-48 bg-gradient-to-t from-[#f5f5f5] to-transparent pointer-events-none z-[1]"
       />
 
-      {/* Right-Edge Anchored Hero Particle Graphic (bleeds right & below lower fold, clipped by hero section) */}
-      <div className="relative z-20 w-full max-w-[1200px] mx-auto px-6 md:px-10 lg:px-16 pointer-events-none">
+      {/* Left-Aligned Hero Content Column */}
+      <div className="relative z-20 w-full max-w-[1200px] mr-auto px-6 md:px-10 lg:px-16 pointer-events-none">
         <div className="max-w-2xl flex flex-col items-start text-left">
           <p className="blur-in text-xs text-muted uppercase tracking-[0.3em] mb-8">
             COLLECTION &apos;26
@@ -147,9 +147,15 @@ export function Hero({ ready }: HeroProps) {
         </div>
       </div>
 
-      {/* Dominant Right-Edge Editorial Particle Mark */}
-      <div className="relative z-10 mt-8 self-end -mr-8 w-[76vw] max-w-[340px] md:mt-0 md:mr-0 md:max-w-none md:absolute md:top-[16%] md:-right-[13%] lg:-right-[12%] xl:-right-[11%] md:w-[min(50vw,82vh)] lg:w-[min(54vw,86vh)]">
-        <UnionParticleLogo color="#0022ff" density={1.4} particleSize={1.25} dispersion={156} />
+      {/* Dominant Right-Edge Editorial Frame 16 R Monogram */}
+      <div className="relative z-10 mt-8 self-end -mr-14 -mb-24 w-[94vw] max-w-[420px] md:mt-0 md:mr-0 md:mb-0 md:max-w-none md:absolute md:top-[6%] lg:top-[5%] md:-right-[14%] lg:-right-[13%] xl:-right-[10%] md:w-[min(60vw,94vh)] lg:w-[min(64vw,98vh)] xl:w-[min(68vw,104vh)]">
+        <Frame16ParticleLogo
+          color="#0022ff"
+          density={1.65}
+          size={1.25}
+          dispersion={128}
+          scale={1.0025}
+        />
       </div>
     </section>
   );
