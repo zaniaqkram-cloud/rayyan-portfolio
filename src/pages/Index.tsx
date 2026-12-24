@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import { AboutMe } from '@/src/components/AboutMe';
 import { ContactFooter } from '@/src/components/ContactFooter';
 import { Explorations } from '@/src/components/Explorations';
 import { Hero } from '@/src/components/Hero';
@@ -30,6 +31,7 @@ export function Index({
       transition={{ duration: 0.35 }}
     >
       <Hero ready={ready} />
+      <AboutMe />
       <SelectedWorks onSelectProject={onSelectProject} />
       <Journal onSelectEntry={onSelectJournal} />
       <Explorations onSelectExploration={onSelectExploration} />
