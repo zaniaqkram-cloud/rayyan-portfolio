@@ -4,7 +4,7 @@ import { ContactFooter } from '@/src/components/ContactFooter';
 import { Explorations } from '@/src/components/Explorations';
 import { Hero } from '@/src/components/Hero';
 import { Journal } from '@/src/components/Journal';
-import { SelectedWorks } from '@/src/components/SelectedWorks';
+import { FeaturedProjectsSection } from '@/src/components/sections/featured-projects/featured-projects-section';
 import { Stats } from '@/src/components/Stats';
 import type { ExplorationItem, JournalEntry, ProjectItem } from '@/src/data/portfolioData';
 
@@ -18,7 +18,7 @@ interface IndexProps {
 
 export function Index({
   ready,
-  onSelectProject,
+  onSelectProject: _onSelectProject,
   onSelectJournal,
   onSelectExploration,
   onOpenContact,
@@ -32,7 +32,9 @@ export function Index({
     >
       <Hero ready={ready} />
       <AboutMe />
-      <SelectedWorks onSelectProject={onSelectProject} />
+      <div id="work">
+        <FeaturedProjectsSection />
+      </div>
       <Journal onSelectEntry={onSelectJournal} />
       <Explorations onSelectExploration={onSelectExploration} />
       <Stats />

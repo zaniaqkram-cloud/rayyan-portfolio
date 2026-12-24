@@ -18,19 +18,19 @@ export function FeaturedProjectsSection() {
     <section
       id="projects"
       aria-labelledby="projects-heading"
-      className="relative px-4 py-20 md:px-10"
+      className="relative bg-[#0b0f21] px-4 py-20 md:px-10 md:py-24"
     >
       <div className="mx-auto max-w-[1209px]">
         <header className="mb-10 flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div>
             <h2
               id="projects-heading"
-              className="font-['Montserrat',sans-serif] text-4xl font-bold tracking-tight text-white md:text-6xl"
+              className="font-display text-4xl font-bold tracking-tight text-white md:text-6xl"
             >
               Featured Projects
             </h2>
           </div>
-          <p className="max-w-md text-sm text-[#dfe4ff]/75">
+          <p className="font-sans max-w-md text-sm text-[#dfe4ff]/75">
             Verification scope, state guards, and release discipline across
             production builds.
           </p>
@@ -39,11 +39,13 @@ export function FeaturedProjectsSection() {
         <ProjectCard01
           isInBrief={briefIds.includes("pohonch-safe-driving-game")}
           onToggleBrief={toggleBrief}
-          onInspectScope={(id) => setInspectedId(id)}
+          onInspectScope={(id) =>
+            setInspectedId((prev) => (prev === id ? null : id))
+          }
         />
 
         {inspectedId ? (
-          <div className="mt-4 rounded-xl border border-[#dfe4ff]/20 bg-[#0b0f21]/90 p-4 text-sm text-[#dfe4ff]">
+          <div className="font-sans mt-4 rounded-xl border border-[#dfe4ff]/20 bg-[#121833]/90 p-4 text-sm text-[#dfe4ff]">
             Inspecting QA scope for <strong>{inspectedId}</strong> — hazard
             triggers, scoring states, smoke gates, and regression coverage.
           </div>

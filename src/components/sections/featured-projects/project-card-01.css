@@ -303,7 +303,7 @@
 }
 
 .qa-node_index {
-  font-family: var(--font-display, "Montserrat", sans-serif);
+  font-family: var(--font-display, "Montserrat", "Overused Grotesk", "Helvetica Neue", sans-serif);
   font-size: 12px;
   font-weight: 700;
   color: var(--qa-periwinkle);
