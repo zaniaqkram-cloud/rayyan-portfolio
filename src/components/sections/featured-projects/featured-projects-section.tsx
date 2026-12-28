@@ -90,8 +90,7 @@ export function FeaturedProjectsSection({
     if (!section || els.length === 0) return;
 
     const vh = window.innerHeight || 1;
-    const isDesktop = window.matchMedia("(min-width: 961px)").matches;
-    const anchorY = isDesktop ? vh * 0.44 : vh * 0.52;
+    const anchorY = vh * 0.5;
     const maxDist = vh * 0.62;
 
     let bestIdx = 0;
@@ -143,10 +142,10 @@ export function FeaturedProjectsSection({
     const el = itemRefs.current[idx];
     if (!el) return;
     const isDesktop = window.matchMedia("(min-width: 961px)").matches;
-    const top =
-      el.getBoundingClientRect().top +
-      window.scrollY -
-      (isDesktop ? window.innerHeight * 0.22 : 110);
+    const rect = el.getBoundingClientRect();
+    const top = isDesktop
+      ? rect.top + window.scrollY - (window.innerHeight * 0.5 - rect.height * 0.5)
+      : rect.top + window.scrollY - 110;
     window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
   };
 
