@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import "./featured-projects.css";
 
 export interface FeaturedProjectItem {
@@ -76,47 +76,83 @@ export function FeaturedProjectsSection({
   onInspectProject,
 }: FeaturedProjectsSectionProps) {
   const [activeIndex, setActiveIndex] = useState(0);
+  const sectionRef = useRef<HTMLElement | null>(null);
   const itemRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const rafRef = useRef<number | null>(null);
+  const activeRef = useRef(0);
 
-  useEffect(() => {
-    const elements = itemRefs.current.filter(
+  const syncFromScroll = useCallback(() => {
+    rafRef.current = null;
+    const section = sectionRef.current;
+    const els = itemRefs.current.filter(
       (el): el is HTMLDivElement => el !== null,
     );
-    if (elements.length === 0) return;
+    if (!section || els.length === 0) return;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+    const vh = window.innerHeight || 1;
+    const isDesktop = window.matchMedia("(min-width: 961px)").matches;
+    const anchorY = isDesktop ? vh * 0.44 : vh * 0.52;
+    const maxDist = vh * 0.62;
 
-        if (visible[0]) {
-          const idx = Number(visible[0].target.getAttribute("data-index"));
-          if (!Number.isNaN(idx)) setActiveIndex(idx);
-        }
-      },
-      {
-        rootMargin: "-25% 0px -35% 0px",
-        threshold: [0.2, 0.45, 0.7],
-      },
-    );
+    let bestIdx = 0;
+    let bestDist = Number.POSITIVE_INFINITY;
 
-    for (const el of elements) observer.observe(el);
-    return () => observer.disconnect();
-  }, [projects.length]);
+    els.forEach((el, idx) => {
+      const rect = el.getBoundingClientRect();
+      const centerY = rect.top + rect.height * 0.5;
+      const dist = Math.abs(centerY - anchorY);
+      const proximity = Math.max(0, Math.min(1, 1 - dist / maxDist));
+      // Smooth ease-out curve for pop-in / settle
+      const progress = proximity * proximity * (3 - 2 * proximity);
+      el.style.setProperty("--fp-progress", progress.toFixed(3));
+
+      if (dist < bestDist) {
+        bestDist = dist;
+        bestIdx = idx;
+      }
+    });
+
+    if (bestIdx !== activeRef.current) {
+      activeRef.current = bestIdx;
+      setActiveIndex(bestIdx);
+    }
+  }, []);
+
+  useEffect(() => {
+    const schedule = () => {
+      if (rafRef.current !== null) return;
+      rafRef.current = window.requestAnimationFrame(syncFromScroll);
+    };
+
+    syncFromScroll();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule, { passive: true });
+
+    return () => {
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      if (rafRef.current !== null) window.cancelAnimationFrame(rafRef.current);
+    };
+  }, [syncFromScroll, projects.length]);
 
   const active = projects[activeIndex] ?? projects[0];
 
   const scrollToProject = (idx: number) => {
+    activeRef.current = idx;
     setActiveIndex(idx);
-    itemRefs.current[idx]?.scrollIntoView({
-      behavior: "smooth",
-      block: "center",
-    });
+    const el = itemRefs.current[idx];
+    if (!el) return;
+    const isDesktop = window.matchMedia("(min-width: 961px)").matches;
+    const top =
+      el.getBoundingClientRect().top +
+      window.scrollY -
+      (isDesktop ? window.innerHeight * 0.22 : 110);
+    window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
   };
 
   return (
     <section
+      ref={sectionRef}
       id="projects"
       aria-labelledby="featured-projects-heading"
       className="fp-section"
@@ -203,6 +239,14 @@ export function FeaturedProjectsSection({
                   data-index={idx}
                   className={`fp-plate-item ${isActive ? "is-active" : ""}`}
                 >
+                  <div className="fp-mobile-head">
+                    <span className="fp-mobile-num">{project.index}</span>
+                    <div>
+                      <div className="fp-mobile-title">{project.title}</div>
+                      <div className="fp-mobile-role">{project.role}</div>
+                    </div>
+                  </div>
+
                   <div
                     className="fp-blue-box"
                     role="img"
@@ -218,9 +262,6 @@ export function FeaturedProjectsSection({
                       <span>Ready for swap</span>
                     </div>
                   </div>
-                  <p className="fp-mobile-caption">
-                    <strong>{project.title}</strong> — {project.role}
-                  </p>
                 </div>
               );
             })}
