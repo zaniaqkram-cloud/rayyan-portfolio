@@ -1,0 +1,673 @@
+.hit-section {
+  --hit-paper: #f5f5f5;
+  --hit-void: #141414;
+  --hit-ink: #111111;
+  --hit-muted: #686868;
+  --hit-electric: #0022ff;
+  --hit-live: #4ade80;
+  --hit-surface: rgba(245, 245, 245, 0.78);
+  --hit-glass: rgba(255, 255, 255, 0.65);
+  --hit-dot: rgba(17, 17, 17, 0.14);
+  --hit-hairline: rgba(17, 17, 17, 0.11);
+
+  position: relative;
+  width: 100%;
+  overflow-x: clip;
+  background-color: var(--hit-paper);
+  background-image: radial-gradient(var(--hit-dot) 1px, transparent 1px);
+  background-size: 24px 24px;
+  background-position: center top;
+  color: var(--hit-ink);
+  font-family: var(--font-sans, "Overused Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif);
+  border-top: 1px solid var(--hit-hairline);
+  border-bottom: 1px solid var(--hit-hairline);
+}
+
+.hit-pin-stage {
+  position: relative;
+  width: 100%;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(84px, 9.2vh, 98px) clamp(12px, 1.8vw, 28px) clamp(16px, 2.5vh, 28px);
+  box-sizing: border-box;
+}
+
+/* Subtle top/bottom fade so the dot grid softens at section seams */
+.hit-pin-stage::before,
+.hit-pin-stage::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  height: 56px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hit-pin-stage::before {
+  top: 0;
+  background: linear-gradient(to bottom, var(--hit-paper), rgba(245, 245, 245, 0));
+}
+
+.hit-pin-stage::after {
+  bottom: 0;
+  background: linear-gradient(to top, var(--hit-paper), rgba(245, 245, 245, 0));
+}
+
+.hit-inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: min(1560px, 97vw);
+  margin: 0 auto;
+  overflow-x: clip;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(14px, 2vh, 24px);
+}
+
+/* Top-center headline */
+.hit-header {
+  text-align: center;
+  max-width: 620px;
+  margin: 0 auto;
+}
+
+.hit-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 6px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--hit-electric);
+}
+
+.hit-kicker-rule {
+  width: 24px;
+  height: 1px;
+  background: rgba(0, 34, 255, 0.35);
+}
+
+.hit-title {
+  margin: 0;
+  font-family: var(--font-display, "Montserrat", "Overused Grotesk", "Helvetica Neue", sans-serif);
+  font-size: clamp(32px, 4.1vw, 50px);
+  font-weight: 700;
+  line-height: 1.03;
+  letter-spacing: -0.03em;
+  color: var(--hit-ink);
+  text-wrap: balance;
+}
+
+.hit-subtitle {
+  margin: 8px auto 0;
+  max-width: 58ch;
+  font-size: clamp(14px, 1.1vw, 15.5px);
+  line-height: 1.48;
+  color: var(--hit-muted);
+  text-wrap: balance;
+}
+
+/* Quiet scroll progress rail under subtitle */
+.hit-progress-wrap {
+  margin: 9px auto 0;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--hit-muted);
+}
+
+.hit-progress-track {
+  position: relative;
+  width: 120px;
+  height: 2px;
+  background: var(--hit-hairline);
+  overflow: hidden;
+  border-radius: 999px;
+}
+
+.hit-progress-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--hit-electric);
+  transform-origin: left center;
+  transform: scaleX(var(--hit-progress, 0));
+  will-change: transform;
+}
+
+.hit-progress-caption {
+  text-align: center;
+  font-weight: 500;
+  line-height: 1.1;
+  color: var(--hit-ink);
+}
+
+/* Main arena: left cards | isometric core | right cards + SVG leaders */
+.hit-arena {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  height: clamp(480px, 66svh, 640px);
+  display: grid;
+  grid-template-columns: minmax(260px, 1fr) minmax(360px, 1.25fr) minmax(260px, 1fr);
+  align-items: stretch;
+  gap: 0;
+}
+
+.hit-leaders-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+  overflow: visible;
+}
+
+.hit-leader-path {
+  fill: none;
+  stroke: rgba(17, 17, 17, 0.22);
+  stroke-width: 1.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke 220ms ease, stroke-width 220ms ease;
+}
+
+.hit-leader-path.is-active {
+  stroke: var(--hit-electric);
+  stroke-width: 1.75;
+}
+
+.hit-leader-dot {
+  fill: var(--hit-paper);
+  stroke: rgba(17, 17, 17, 0.35);
+  stroke-width: 1.5;
+  transition: fill 220ms ease, stroke 220ms ease;
+}
+
+.hit-leader-dot.is-active {
+  fill: var(--hit-electric);
+  stroke: var(--hit-electric);
+}
+
+.hit-leader-terminal {
+  fill: var(--hit-ink);
+  transition: fill 220ms ease;
+}
+
+.hit-leader-terminal.is-active {
+  fill: var(--hit-electric);
+}
+
+/* Card columns */
+.hit-col {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-block: clamp(22px, 5vh, 52px);
+}
+
+.hit-col--left {
+  align-items: flex-start;
+}
+
+.hit-col--right {
+  align-items: flex-end;
+}
+
+.hit-card {
+  position: relative;
+  width: 100%;
+  max-width: 340px;
+  text-align: left;
+  background: var(--hit-surface);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--hit-hairline);
+  border-radius: 14px;
+  padding: 20px 22px;
+  cursor: pointer;
+  color: inherit;
+  font-family: inherit;
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+  will-change: transform, opacity;
+  transition:
+    border-color 200ms ease,
+    background-color 200ms ease,
+    box-shadow 220ms ease;
+}
+
+.hit-card:focus-visible {
+  outline: 2px solid var(--hit-electric);
+  outline-offset: 2px;
+}
+
+.hit-card:hover,
+.hit-card.is-highlighted {
+  background: rgba(255, 255, 255, 0.92);
+  border-color: rgba(0, 34, 255, 0.42);
+  box-shadow: 0 12px 30px -20px rgba(0, 34, 255, 0.3);
+}
+
+.hit-card-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.hit-card-num {
+  font-family: var(--font-display, "Montserrat", "Overused Grotesk", "Helvetica Neue", sans-serif);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--hit-electric);
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+.hit-card-title {
+  margin: 0;
+  font-family: var(--font-display, "Montserrat", "Overused Grotesk", "Helvetica Neue", sans-serif);
+  font-size: clamp(15px, 1.35vw, 17px);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--hit-ink);
+}
+
+.hit-card-desc {
+  margin: 0 0 10px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--hit-muted);
+}
+
+.hit-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  line-height: 1.35;
+  color: var(--hit-ink);
+  opacity: 0.72;
+}
+
+.hit-meta-sep {
+  color: var(--hit-electric);
+  font-weight: 600;
+}
+
+/* Central Isometric 3D Slab/Glass Core */
+.hit-core-slot {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.hit-iso-scene {
+  position: relative;
+  width: 280px;
+  height: 280px;
+  transform-style: preserve-3d;
+  transform: scale3d(var(--iso-scale, 1), var(--iso-scale, 1), var(--iso-scale, 1)) rotateX(56deg) rotateZ(-38deg);
+  will-change: transform;
+}
+
+/* Soft ground shadow anchored below bottom slab */
+.hit-core-shadow {
+  position: absolute;
+  inset: -6px;
+  border-radius: 30px;
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(17, 17, 17, 0.24) 0%,
+    rgba(17, 17, 17, 0.08) 54%,
+    transparent 74%
+  );
+  transform: translate3d(0, 0, -192px) scale(calc(0.92 + var(--hit-explosion, 0) * 0.22));
+  opacity: calc(0.9 - var(--hit-explosion, 0) * 0.28);
+  filter: blur(16px);
+}
+
+/* Central dashed CAD axis revealed during explosion */
+.hit-axis-guide {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1px;
+  height: 336px;
+  transform: translate(-50%, -50%) rotateX(-90deg);
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 34, 255, 0.5) 0px,
+    rgba(0, 34, 255, 0.5) 4px,
+    transparent 4px,
+    transparent 9px
+  );
+  opacity: calc(var(--hit-explosion, 0) * 0.85);
+  pointer-events: none;
+}
+
+/* Individual extruded isometric slab */
+.hit-slab {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform: translate3d(0, 0, var(--slab-z, 0px));
+  will-change: transform;
+}
+
+.hit-slab-face,
+.hit-slab-extrude {
+  position: absolute;
+  inset: 0;
+  border-radius: 18px;
+  box-sizing: border-box;
+}
+
+.hit-slab-face {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  transition: border-color 220ms ease, box-shadow 240ms ease;
+}
+
+.hit-slab-extrude {
+  pointer-events: none;
+}
+
+/* Layer 01: Frosted Glass Matrix Slab */
+.hit-slab--glass-top .hit-slab-face {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.82) 0%,
+    rgba(245, 245, 245, 0.62) 55%,
+    rgba(223, 228, 255, 0.45) 100%
+  );
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1.5px solid rgba(0, 34, 255, 0.34);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    inset 0 0 24px rgba(0, 34, 255, 0.05);
+}
+
+.hit-slab--glass-top .hit-slab-extrude--1 {
+  background: rgba(0, 34, 255, 0.14);
+  border: 1px solid rgba(0, 34, 255, 0.25);
+  transform: translateZ(-4px);
+}
+
+.hit-slab--glass-top .hit-slab-extrude--2 {
+  background: rgba(17, 17, 17, 0.08);
+  transform: translateZ(-8px);
+}
+
+/* Layer 02: Precision Light Technical Sheet */
+.hit-slab--glass-mid .hit-slab-face {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.92) 0%,
+    rgba(245, 245, 245, 0.86) 100%
+  );
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1.5px solid rgba(17, 17, 17, 0.2);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.hit-slab--glass-mid .hit-slab-extrude--1 {
+  background: rgba(17, 17, 17, 0.12);
+  transform: translateZ(-4px);
+}
+
+.hit-slab--glass-mid .hit-slab-extrude--2 {
+  background: rgba(17, 17, 17, 0.18);
+  transform: translateZ(-8px);
+}
+
+/* Layer 03: Dark Void Anodized Release Gate Slab */
+.hit-slab--void-gate .hit-slab-face {
+  background: linear-gradient(145deg, #1f1f1f 0%, #141414 70%, #0d0d0d 100%);
+  border: 1.5px solid rgba(255, 255, 255, 0.18);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  color: #f5f5f5;
+}
+
+.hit-slab--void-gate .hit-slab-extrude--1 {
+  background: #232323;
+  transform: translateZ(-5px);
+}
+
+.hit-slab--void-gate .hit-slab-extrude--2 {
+  background: #0a0a0a;
+  transform: translateZ(-10px);
+}
+
+/* Layer 04: Dark Void + Electric Base Anchor Slab */
+.hit-slab--void-base .hit-slab-face {
+  background: linear-gradient(150deg, #181818 0%, #141414 68%, #0c1230 100%);
+  border: 1.5px solid rgba(0, 34, 255, 0.6);
+  box-shadow:
+    inset 0 0 28px rgba(0, 34, 255, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  color: #f5f5f5;
+}
+
+.hit-slab--void-base .hit-slab-extrude--1 {
+  background: #0022ff;
+  opacity: 0.72;
+  transform: translateZ(-5px);
+}
+
+.hit-slab--void-base .hit-slab-extrude--2 {
+  background: #0b0b0b;
+  transform: translateZ(-10px);
+}
+
+/* Active highlight state triggered by scroll stage or hover/focus */
+.hit-slab.is-highlighted .hit-slab-face {
+  border-color: var(--hit-electric);
+  box-shadow:
+    0 0 0 2px rgba(0, 34, 255, 0.18),
+    inset 0 0 24px rgba(0, 34, 255, 0.14);
+}
+
+.hit-slab-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-display, "Montserrat", "Overused Grotesk", "Helvetica Neue", sans-serif);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+
+.hit-slab--glass-top .hit-slab-label,
+.hit-slab--glass-mid .hit-slab-label {
+  color: var(--hit-ink);
+}
+
+.hit-slab--void-gate .hit-slab-label,
+.hit-slab--void-base .hit-slab-label {
+  color: rgba(245, 245, 245, 0.86);
+}
+
+.hit-slab-idx {
+  color: var(--hit-electric);
+}
+
+.hit-slab--void-gate .hit-slab-idx {
+  color: var(--hit-live);
+}
+
+.hit-slab--void-base .hit-slab-idx {
+  color: #93a7ff;
+}
+
+.hit-slab-svg {
+  width: 100%;
+  height: auto;
+  flex: 1;
+  display: block;
+  margin-block: 4px;
+}
+
+/* Mobile / Reduced Motion Fallback: unpinned clean reading order */
+.hit-static-preview {
+  display: none;
+}
+
+.hit-section.is-static .hit-pin-stage {
+  min-height: 0;
+  padding: clamp(64px, 9vw, 96px) clamp(20px, 4vw, 48px);
+}
+
+.hit-section.is-static .hit-progress-wrap {
+  display: none;
+}
+
+.hit-section.is-static .hit-leaders-svg {
+  display: none;
+}
+
+.hit-section.is-static .hit-arena {
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.hit-section.is-static .hit-core-slot {
+  order: -1;
+  padding-block: 24px 36px;
+}
+
+.hit-section.is-static .hit-iso-scene {
+  width: 184px;
+  height: 184px;
+  transform: rotateX(56deg) rotateZ(-38deg);
+}
+
+.hit-section.is-static .hit-col {
+  padding-block: 0;
+  gap: 14px;
+}
+
+.hit-section.is-static .hit-card {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+@media (max-width: 959px) {
+  .hit-pin-stage {
+    min-height: 0;
+    padding: 96px clamp(20px, 4vw, 32px) 64px;
+  }
+
+  .hit-progress-wrap {
+    display: none;
+  }
+
+  .hit-leaders-svg {
+    display: none;
+  }
+
+  .hit-arena {
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .hit-core-slot {
+    order: -1;
+    height: 310px;
+    margin-block: 10px 22px;
+  }
+
+  .hit-iso-scene {
+    width: 164px;
+    height: 164px;
+    transform: rotateX(56deg) rotateZ(-38deg);
+  }
+
+  .hit-slab {
+    transform: translate3d(0, 0, var(--slab-static-z, 0px)) !important;
+  }
+
+  .hit-col {
+    padding-block: 0;
+    gap: 14px;
+    align-items: stretch;
+  }
+
+  .hit-card {
+    max-width: 100%;
+    opacity: 1 !important;
+    transform: none !important;
+    cursor: default;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hit-pin-stage {
+    min-height: 0;
+    padding: clamp(64px, 9vw, 96px) clamp(20px, 4vw, 48px);
+  }
+
+  .hit-progress-wrap,
+  .hit-leaders-svg {
+    display: none;
+  }
+
+  .hit-card,
+  .hit-slab,
+  .hit-slab-face,
+  .hit-leader-path,
+  .hit-leader-dot,
+  .hit-leader-terminal,
+  .hit-progress-fill {
+    transition: none !important;
+    will-change: auto !important;
+  }
+
+  .hit-card {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .hit-slab {
+    transform: translate3d(0, 0, var(--slab-static-z, 0px)) !important;
+  }
+
+  .hit-core-shadow {
+    transform: translate3d(0, 0, -172px) scale(1.1) !important;
+    opacity: 0.65 !important;
+  }
+
+  .hit-axis-guide {
+    opacity: 0.6 !important;
+  }
+}

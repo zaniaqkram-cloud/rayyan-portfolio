@@ -10,18 +10,10 @@ import { LoadingScreen } from '@/src/components/LoadingScreen';
 import { Navbar } from '@/src/components/Navbar';
 import {
   ContactModal,
-  JournalModal,
-  LightboxModal,
   ProjectModal,
 } from '@/src/components/PortfolioModals';
-import {
-  EXPLORATIONS,
-  type ExplorationItem,
-  type JournalEntry,
-  type ProjectItem,
-} from '@/src/data/portfolioData';
+import type { ProjectItem } from '@/src/data/portfolioData';
 import { Index } from '@/src/pages/Index';
-import { JournalPage } from '@/src/pages/JournalPage';
 import { ResumePage } from '@/src/pages/ResumePage';
 import { WorkPage } from '@/src/pages/WorkPage';
 import { shouldSkipLoadingFromSearch } from '@/src/utils/portfolioLogic';
@@ -42,8 +34,6 @@ function AppShell() {
       : true
   );
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
-  const [selectedJournal, setSelectedJournal] = useState<JournalEntry | null>(null);
-  const [selectedExploration, setSelectedExploration] = useState<ExplorationItem | null>(null);
   const [contactOpen, setContactOpen] = useState(false);
 
   return (
@@ -64,8 +54,6 @@ function AppShell() {
               <Index
                 ready={!isLoading}
                 onSelectProject={setSelectedProject}
-                onSelectJournal={setSelectedJournal}
-                onSelectExploration={setSelectedExploration}
                 onOpenContact={() => setContactOpen(true)}
               />
             }
@@ -80,15 +68,6 @@ function AppShell() {
             }
           />
           <Route
-            path="/journal"
-            element={
-              <JournalPage
-                onSelectEntry={setSelectedJournal}
-                onOpenContact={() => setContactOpen(true)}
-              />
-            }
-          />
-          <Route
             path="/resume"
             element={<ResumePage onOpenContact={() => setContactOpen(true)} />}
           />
@@ -98,8 +77,6 @@ function AppShell() {
               <Index
                 ready={!isLoading}
                 onSelectProject={setSelectedProject}
-                onSelectJournal={setSelectedJournal}
-                onSelectExploration={setSelectedExploration}
                 onOpenContact={() => setContactOpen(true)}
               />
             }
@@ -108,13 +85,6 @@ function AppShell() {
       </AnimatePresence>
 
       <ProjectModal project={selectedProject} onClose={() => setSelectedProject(null)} />
-      <JournalModal entry={selectedJournal} onClose={() => setSelectedJournal(null)} />
-      <LightboxModal
-        item={selectedExploration}
-        items={EXPLORATIONS}
-        onSelect={setSelectedExploration}
-        onClose={() => setSelectedExploration(null)}
-      />
       <ContactModal open={contactOpen} onClose={() => setContactOpen(false)} />
     </div>
   );
