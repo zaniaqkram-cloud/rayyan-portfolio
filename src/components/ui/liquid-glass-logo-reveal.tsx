@@ -811,6 +811,10 @@ interface GlassIconRevealProps extends Omit<React.HTMLAttributes<HTMLDivElement>
   tuning?: Partial<GlassTuning>
   /** Accessible name of the logo */
   label?: string
+  /** Called once after a non-looping reveal finishes rendering its final frame */
+  onComplete?: () => void
+  /** Called if WebGL2 cannot initialize or the logo fails to load */
+  onFallback?: () => void
 }
 
 export function GlassIconReveal({
@@ -832,6 +836,8 @@ export function GlassIconReveal({
   time,
   tuning,
   label = "Logo",
+  onComplete,
+  onFallback,
   className,
   style,
   onClick,
@@ -851,8 +857,8 @@ export function GlassIconReveal({
     return { ...LOOKS[look], ...set, ...(JSON.parse(tuningKey) as Partial<GlassTuning>) }
   }, [look, background, logoColor, plateColor, iconPlate, keepPlate, originalColors, tileSize, logoScale, finalScale, hold, offsetKey, tuningKey])
 
-  const live = React.useRef({ settings, loop, speed, time })
-  live.current = { settings, loop, speed, time }
+  const live = React.useRef({ settings, loop, speed, time, onComplete, onFallback })
+  live.current = { settings, loop, speed, time, onComplete, onFallback }
 
   React.useEffect(() => {
     const wrap = wrapRef.current
@@ -860,6 +866,7 @@ export function GlassIconReveal({
     const engine = startEngine(wrap, live)
     if (!engine) {
       setFallback(true)
+      live.current.onFallback?.()
       return
     }
     engineRef.current = engine
@@ -880,7 +887,10 @@ export function GlassIconReveal({
         if (cancelled) return
         engineRef.current?.setLogo(data)
       },
-      (err) => console.error(err),
+      (err) => {
+        console.error(err)
+        if (!cancelled) live.current.onFallback?.()
+      },
     )
     return () => {
       cancelled = true
@@ -931,7 +941,14 @@ export function GlassIconReveal({
 // drawn only while on screen and only when something changed.
 function startEngine(
   wrap: HTMLDivElement,
-  live: React.RefObject<{ settings: Settings; loop: boolean; speed: number; time?: number }>,
+  live: React.RefObject<{
+    settings: Settings
+    loop: boolean
+    speed: number
+    time?: number
+    onComplete?: () => void
+    onFallback?: () => void
+  }>,
 ) {
   const canvas = document.createElement("canvas")
   canvas.setAttribute("aria-hidden", "true")
@@ -953,6 +970,7 @@ function startEngine(
   let logo: LogoData | null = null
   let time = reduceMotion ? 1.4 : 0 // a still frame with the glass on
   let playing = !reduceMotion
+  let completed = false
   let pauseLeft = 0
   let outro = 0
   let dirty = true
@@ -1008,6 +1026,10 @@ function startEngine(
       const tile = Math.min(P.tileSize, Math.min(cw, ch) / 1.75)
       renderer.render(frameAt(Math.min(time, end), P, outro), w, h, tile * dpr)
       dirty = false
+      if (!loop && !playing && time >= end && !completed) {
+        completed = true
+        live.current.onComplete?.()
+      }
     }
     if (visible && playing && logo && !lost) raf = requestAnimationFrame(tick)
   }
@@ -1058,6 +1080,7 @@ function startEngine(
       if (!reduceMotion) {
         time = 0
         playing = true
+        completed = false
         pauseLeft = 0
         outro = 0
       }
@@ -1067,6 +1090,7 @@ function startEngine(
     replay() {
       time = 0
       playing = true
+      completed = false
       pauseLeft = 0
       outro = 0
       dirty = true

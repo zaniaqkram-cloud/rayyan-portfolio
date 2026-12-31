@@ -6,7 +6,10 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence } from 'framer-motion';
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
-import { LoadingScreen } from '@/src/components/LoadingScreen';
+import {
+  LiquidGlassPreloader,
+  usePreloaderReady,
+} from '@/src/components/Brand/liquid-glass-preloader';
 import { Navbar } from '@/src/components/Navbar';
 import {
   ContactModal,
@@ -16,7 +19,6 @@ import type { ProjectItem } from '@/src/data/portfolioData';
 import { Index } from '@/src/pages/Index';
 import { ResumePage } from '@/src/pages/ResumePage';
 import { WorkPage } from '@/src/pages/WorkPage';
-import { shouldSkipLoadingFromSearch } from '@/src/utils/portfolioLogic';
 
 function ScrollToTopOnRouteChange() {
   const { pathname } = useLocation();
@@ -28,21 +30,13 @@ function ScrollToTopOnRouteChange() {
 
 function AppShell() {
   const location = useLocation();
-  const [isLoading, setIsLoading] = useState(() =>
-    shouldSkipLoadingFromSearch(window.location.search)
-      ? false
-      : true
-  );
+  const ready = usePreloaderReady();
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
   const [contactOpen, setContactOpen] = useState(false);
 
   return (
     <div className="min-h-screen bg-bg text-text-primary font-sans">
       <ScrollToTopOnRouteChange />
-
-      <AnimatePresence>
-        {isLoading && <LoadingScreen onComplete={() => setIsLoading(false)} />}
-      </AnimatePresence>
 
       <Navbar onOpenContact={() => setContactOpen(true)} />
 
@@ -52,7 +46,7 @@ function AppShell() {
             path="/"
             element={
               <Index
-                ready={!isLoading}
+                ready={ready}
                 onSelectProject={setSelectedProject}
                 onOpenContact={() => setContactOpen(true)}
               />
@@ -75,7 +69,7 @@ function AppShell() {
             path="*"
             element={
               <Index
-                ready={!isLoading}
+                ready={ready}
                 onSelectProject={setSelectedProject}
                 onOpenContact={() => setContactOpen(true)}
               />
@@ -93,7 +87,9 @@ function AppShell() {
 export default function App() {
   return (
     <BrowserRouter>
-      <AppShell />
+      <LiquidGlassPreloader>
+        <AppShell />
+      </LiquidGlassPreloader>
     </BrowserRouter>
   );
 }
