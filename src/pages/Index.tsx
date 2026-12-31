@@ -2,9 +2,10 @@ import { motion } from 'framer-motion';
 import { AboutMe } from '@/src/components/AboutMe';
 import { ContactFooter } from '@/src/components/ContactFooter';
 import { Hero } from '@/src/components/Hero';
+import { QaMarqueeTape } from '@/src/components/QaMarqueeTape';
 import { FeaturedProjectsSection } from '@/src/components/sections/featured-projects/featured-projects-section';
 import { HowITestSection } from '@/src/components/sections/how-i-test/how-i-test-section';
-import { Stats } from '@/src/components/Stats';
+import { SkillsQaSystemsSection } from '@/src/components/sections/skills-qa-systems/skills-qa-systems-section';
 import type { ProjectItem } from '@/src/data/portfolioData';
 
 interface IndexProps {
@@ -31,7 +32,8 @@ export function Index({
         <FeaturedProjectsSection />
       </div>
       <HowITestSection />
-      <Stats />
+      <SkillsQaSystemsSection />
+      <QaMarqueeTape />
       <ContactFooter onOpenContact={onOpenContact} />
     </motion.main>
   );
