@@ -1,5 +1,13 @@
 import { Mail } from 'lucide-react';
-import { HERO_HLS_URL, SOCIAL_LINKS } from '@/src/data/portfolioData';
+import { useLocation, useNavigate } from 'react-router-dom';
+import {
+  CONTACT_INFO,
+  EXTERNAL_LINK_PROPS,
+  NAV_ITEMS,
+  PROFILE_SOCIAL_LINKS,
+  type NavItemConfig,
+} from '@/src/data/links';
+import { HERO_HLS_URL } from '@/src/data/portfolioData';
 import { HlsVideo } from './HlsVideo';
 
 interface ContactFooterProps {
@@ -7,6 +15,33 @@ interface ContactFooterProps {
 }
 
 export function ContactFooter({ onOpenContact }: ContactFooterProps) {
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  const handleFooterNav = (item: NavItemConfig) => {
+    if (item.route) {
+      navigate(item.route);
+      return;
+    }
+
+    if (item.sectionId) {
+      if (location.pathname === '/') {
+        const el = document.getElementById(item.sectionId);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      } else {
+        navigate('/');
+        window.setTimeout(() => {
+          const el = document.getElementById(item.sectionId!);
+          if (el) {
+            el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }, 120);
+      }
+    }
+  };
+
   return (
     <footer
       id="contact"
@@ -33,7 +68,7 @@ export function ContactFooter({ onOpenContact }: ContactFooterProps) {
 
         <div className="inline-flex flex-wrap items-center justify-center gap-4">
           <a
-            href="mailto:hello@michaelsmith.com"
+            href={CONTACT_INFO.emailHref}
             className="relative group rounded-full text-sm whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0022ff]"
           >
             <span
@@ -41,8 +76,8 @@ export function ContactFooter({ onOpenContact }: ContactFooterProps) {
               className="absolute -inset-[2px] rounded-full accent-gradient opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
             />
             <span className="relative z-10 inline-flex items-center gap-2.5 rounded-full bg-white/80 backdrop-blur-md border border-[#111111]/12 group-hover:border-transparent px-7 py-3.5 text-[#111111] transition-colors duration-200 font-medium">
-              <Mail className="w-4 h-4 text-[#0022ff]" />
-              <span>hello@michaelsmith.com</span>
+              <Mail className="w-4 h-4 text-[#0022ff]" aria-hidden="true" />
+              <span>{CONTACT_INFO.email}</span>
             </span>
           </a>
 
@@ -56,25 +91,44 @@ export function ContactFooter({ onOpenContact }: ContactFooterProps) {
         </div>
       </div>
 
-      {/* Footer Bar */}
-      <div className="relative z-10 max-w-[1200px] mx-auto px-6 md:px-10 lg:px-16 pt-8 border-t border-[#111111]/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted">
-        <div className="flex flex-wrap items-center justify-center gap-5 sm:gap-6">
-          {SOCIAL_LINKS.map((link) => (
+      {/* Footer Bar: Section anchors, /resume, LinkedIn, GitHub (no project links) */}
+      <div className="relative z-10 max-w-[1200px] mx-auto px-6 md:px-10 lg:px-16 pt-8 border-t border-[#111111]/10 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-muted">
+        <nav
+          aria-label="Footer navigation"
+          className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2"
+        >
+          {NAV_ITEMS.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => handleFooterNav(item)}
+              className="text-[#686868] hover:text-[#0022ff] transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0022ff] rounded"
+            >
+              {item.label}
+            </button>
+          ))}
+        </nav>
+
+        <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+          {PROFILE_SOCIAL_LINKS.map((link) => (
             <a
-              key={link.label}
+              key={link.id}
               href={link.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-[#111111] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0022ff] rounded"
+              {...EXTERNAL_LINK_PROPS}
+              className="text-[#111111]/85 hover:text-[#0022ff] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0022ff] rounded"
             >
               {link.label}
             </a>
           ))}
-        </div>
-
-        <div className="flex items-center gap-2.5 whitespace-nowrap shrink-0">
-          <span aria-hidden="true" className="w-2 h-2 rounded-full bg-[#4ade80] animate-pulse" />
-          <span className="text-[#111111]/85">Available for projects</span>
+          <span aria-hidden="true" className="text-[#111111]/20">
+            ·
+          </span>
+          <a
+            href={CONTACT_INFO.emailHref}
+            className="text-[#686868] hover:text-[#0022ff] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0022ff] rounded"
+          >
+            {CONTACT_INFO.email}
+          </a>
         </div>
       </div>
     </footer>

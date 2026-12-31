@@ -294,10 +294,39 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 12px;
   font-size: 12px;
   color: var(--fp-periwinkle);
   border-top: 1px solid rgba(223, 228, 255, 0.2);
   padding-top: 12px;
+}
+
+.fp-link-external {
+  color: var(--fp-cobalt);
+  border-color: rgba(0, 34, 238, 0.35);
+}
+
+.fp-plate-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #ffffff;
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.45);
+  padding-bottom: 2px;
+  transition: border-color 180ms ease, opacity 180ms ease;
+}
+
+.fp-plate-link:hover {
+  border-color: #ffffff;
+  opacity: 0.9;
+}
+
+.fp-plate-link:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+  border-radius: 2px;
 }
 
 .fp-mobile-head {

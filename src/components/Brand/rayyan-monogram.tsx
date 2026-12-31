@@ -1,17 +1,30 @@
-import type { SVGProps } from "react";
+import type { SVGProps } from 'react';
+import { useId } from 'react';
 
 type RayyanMonogramProps = SVGProps<SVGSVGElement>;
 
 export function RayyanMonogram({ className, ...props }: RayyanMonogramProps) {
+  const clipId = `rayyan-monogram-clip-${useId().replace(/[^\w-]/g, '')}`;
+
   return (
     <svg
-      viewBox="0 0 32 32"
+      viewBox="0 0 64 64"
       fill="none"
       aria-hidden="true"
       className={className}
       {...props}
     >
-      {/* Replace with the paths from Primary Logo.svg, using currentColor */}
+      <defs>
+        <clipPath id={clipId}>
+          <rect width="64" height="64" rx="32" fill="white" />
+        </clipPath>
+      </defs>
+      <g clipPath={`url(#${clipId})`}>
+        <path
+          d="M4.33594 65.4141C10.7783 54.9552 22.7299 32.7359 29.1566 22.2718C29.4889 21.7448 29.9929 21.3486 30.5834 21.15C31.1739 20.9514 31.8148 20.9625 32.398 21.1815C33.1477 21.4595 34.054 23.2211 33.4374 24.0139C32.2395 25.5563 31.0239 27.085 29.8143 28.6156C28.3384 30.481 26.8567 32.3347 25.3887 34.2098C24.7041 35.0558 24.3513 36.1223 24.3964 37.2097C24.4414 38.297 24.8812 39.3307 25.6334 40.1172C26.6688 41.2446 27.7453 42.3349 28.7651 43.4682C29.6107 44.398 30.6227 44.7992 31.8852 44.7953C42.2143 44.7777 42.7107 44.7855 53.0417 44.7953H64.6585V37.0245H53.5937V37.0324C44.6315 37.0089 44.7178 37.0089 35.753 37.0324C35.064 37.0324 34.5394 36.8699 34.2282 36.2318C33.917 35.5937 34.2634 35.1161 34.6392 34.6424C39.4674 28.5354 44.2956 22.4277 49.1238 16.3194C49.7443 15.5365 50.1592 14.7163 49.6699 13.7181C49.1805 12.7198 48.2997 12.528 47.2956 12.5201C40.6151 12.4595 33.9326 12.4047 27.2521 12.2833C25.6647 12.2422 24.6547 12.8157 23.8208 14.1683L4.33594 49.0505V65.4141Z"
+          fill="currentColor"
+        />
+      </g>
     </svg>
   );
 }

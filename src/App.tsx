@@ -21,7 +21,7 @@ import { shouldSkipLoadingFromSearch } from '@/src/utils/portfolioLogic';
 function ScrollToTopOnRouteChange() {
   const { pathname } = useLocation();
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'auto' });
+    window.scrollTo({ top: 0, behavior: 'instant' });
   }, [pathname]);
   return null;
 }

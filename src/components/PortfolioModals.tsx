@@ -1,6 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight, Mail, CheckCircle2, X } from 'lucide-react';
+import { CONTACT_INFO } from '@/src/data/links';
 import type { ExplorationItem, JournalEntry, ProjectItem } from '@/src/data/portfolioData';
 import { validateContactForm, type ContactFormInput } from '@/src/utils/portfolioLogic';
 import { ExplorationVectorArt, JournalThumbnail } from './ArtworkVisual';
@@ -427,11 +428,11 @@ export function ContactModal({
 
                   <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
                     <a
-                      href="mailto:hello@michaelsmith.com"
+                      href={CONTACT_INFO.emailHref}
                       className="inline-flex items-center gap-2 text-xs text-muted hover:text-[#111111] transition-colors"
                     >
-                      <Mail className="w-3.5 h-3.5" />
-                      <span>hello@michaelsmith.com</span>
+                      <Mail className="w-3.5 h-3.5" aria-hidden="true" />
+                      <span>{CONTACT_INFO.email}</span>
                     </a>
 
                     <button
@@ -458,7 +459,7 @@ export function ContactModal({
                   Message received, {form.name.trim()}.
                 </h2>
                 <p className="text-sm text-muted max-w-sm mx-auto">
-                  Thank you for reaching out. Michael replies personally within two business days.
+                  Thank you for reaching out. Rayyan replies personally within two business days.
                 </p>
                 <button
                   type="button"

@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { EXTERNAL_LINK_PROPS, SITE_LINKS } from "@/src/data/links";
 import "./featured-projects.css";
 
 export interface FeaturedProjectItem {
@@ -13,6 +14,8 @@ export interface FeaturedProjectItem {
   scope: readonly string[];
   artifactLabel: string;
   href?: string;
+  externalHref?: string;
+  externalLabel?: string;
 }
 
 export const FEATURED_PROJECTS: readonly FeaturedProjectItem[] = [
@@ -39,6 +42,8 @@ export const FEATURED_PROJECTS: readonly FeaturedProjectItem[] = [
     scope: ["RBAC Checks", "Integration", "Defect Triage", "Release Readiness"],
     artifactLabel: "Plate 02 · Placeholder",
     href: "#contact",
+    externalHref: SITE_LINKS.qhub.href,
+    externalLabel: SITE_LINKS.qhub.label,
   },
   {
     id: "vivamos-spanish",
@@ -51,6 +56,8 @@ export const FEATURED_PROJECTS: readonly FeaturedProjectItem[] = [
     scope: ["Flow Testing", "Cross-Device", "Regression", "Edge Cases"],
     artifactLabel: "Plate 03 · Placeholder",
     href: "#contact",
+    externalHref: SITE_LINKS.vivamos.href,
+    externalLabel: SITE_LINKS.vivamos.label,
   },
   {
     id: "pohonch-fintech-app",
@@ -200,7 +207,18 @@ export function FeaturedProjectsSection({
                   ↗
                 </span>
               </button>
-              {active.href ? (
+              {active.externalHref && active.externalLabel ? (
+                <a
+                  href={active.externalHref}
+                  {...EXTERNAL_LINK_PROPS}
+                  className="fp-link fp-link-external"
+                >
+                  <span>{active.externalLabel}</span>
+                  <span className="fp-link-arrow" aria-hidden="true">
+                    ↗
+                  </span>
+                </a>
+              ) : active.href ? (
                 <a href={active.href} className="fp-link">
                   <span>Discuss scope</span>
                   <span className="fp-link-arrow" aria-hidden="true">
@@ -248,8 +266,12 @@ export function FeaturedProjectsSection({
 
                   <div
                     className="fp-blue-box"
-                    role="img"
-                    aria-label={`${project.title} placeholder visual`}
+                    role={project.externalHref ? 'group' : 'img'}
+                    aria-label={
+                      project.externalHref
+                        ? `${project.title} project plate`
+                        : `${project.title} placeholder visual`
+                    }
                   >
                     <div className="fp-blue-box-meta">
                       <span>{project.index}</span>
@@ -258,7 +280,18 @@ export function FeaturedProjectsSection({
                     <div className="fp-blue-box-title">{project.title}</div>
                     <div className="fp-blue-box-foot">
                       <span>{project.artifactLabel}</span>
-                      <span>Ready for swap</span>
+                      {project.externalHref && project.externalLabel ? (
+                        <a
+                          href={project.externalHref}
+                          {...EXTERNAL_LINK_PROPS}
+                          className="fp-plate-link"
+                        >
+                          <span>{project.externalLabel}</span>
+                          <span aria-hidden="true">↗</span>
+                        </a>
+                      ) : (
+                        <span>Ready for swap</span>
+                      )}
                     </div>
                   </div>
                 </div>
